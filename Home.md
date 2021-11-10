@@ -1,14 +1,14 @@
 # HOW TO WORK WITH SUBMODULES
 ## Clone
 ### Recursive Clone
-git clone --recurse-submodules -j8 git@github.com:hochschule-darmstadt/MetaAutoML.git
+- git clone --recurse-submodules -j8 git@github.com:hochschule-darmstadt/MetaAutoML.git
 ### Init Submodules after "normal" clone
-cd <MetaAutoML-Path>
-git submodule init
-git submodule update --init --recursive
+- cd <MetaAutoML-Path>
+- git submodule init
+- git submodule update --init --recursive
 
 ## Pull submodules
-git pull --recurse-submodules
+- git pull --recurse-submodules
 
 
 # HOW TO INTEGRATE
