@@ -1,5 +1,29 @@
 # Aufbau des Requests:
 ## frontend -> controller
+```
+message StartAutoMLprocessRequest {
+	string dataset = 1;
+	MachineLearningTask task = 2;
+	AutoMLConfigurationTabularData tabularConfig = 3;
+	repeated string requiredAutoMLs = 4;
+	AutoMLRuntimeConstraints runtimeConstraints = 5;
+	map<string, string> fileConfiguration = 6;
+}
+
+message AutoMLRuntimeConstraints {
+    int32 runtime_limit = 1;
+    int32 max_iter = 2;
+}
+message AutoMLConfigurationTabularData {
+	AutoMLTarget target = 1;
+	map<string, DataType> features = 2;
+}
+
+message AutoMLTarget {
+    string target = 1;
+    DataType type = 2;
+}
+```
 
 ## controller -> adapter
 ```json
