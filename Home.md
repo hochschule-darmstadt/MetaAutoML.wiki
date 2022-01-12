@@ -12,21 +12,19 @@
 
 
 # HOW TO INTEGRATE
-- Mit Issues arbeiten
-    - in Meta-Repo erstellen
-- Ziel in einem Projekt ist es, Änderungen möglichst effizient zu machen
-- Master-Branch sollte deswegen IMMER lauffähig sein
-
-Um dies zu erzielen ist unser Ansatz in sogenannten Feature-Branches zu arbeiten:
+- working with issues
+    - should be created in MetaAutoML-Repo
+- Master Branches should be ALWAYS runable
+--> for this goal we work in feature branches until Issue/Feature is finishedarbeiten:
 ## Feature Branch
-- Ein Feature-Branch bezieht sich auf ein Issue, welches gelöst werden soll
-- Dieser Feature-Branch wird vom Master zunächst outgebrancht (engl. branch out)
-- In diesem Branch können nun die ganzen Änderungen gemacht werden
-- Bevor wir die Änderungen in den Master mergen können, müssen wir zunächst sicherstellen, dass diese Änderungen danach immer noch lauffähig wären:
+- A feature-branch is related to one issue
+- the target branch for this feature-branch is the master, therefore it is recommended to branch out from it
+- In this feature-branch we will do all of our changes
+- Before we can make the changes visible on the master we need to make sure that all of our code is still runable:
 ##  Testing
-- der zu mergende Feature-Branch bekommt zunächst den Master in sich gemergt, dadurch lässt sich auf diesem Branch die Lauffähigkeit überprüfen ohne Änderungen bisher auf dem Master gemacht zu haben
-- Nach erfolgreicherer überprüfung kann ein Pull-Request erstellt werden:
+- test framework still under development --> custom test
+- After a successful check we can create a Pull-Request:
 ## Pull-Request (PR)
-- Ziel eines PR ist es, Codeänderungen vor dem Mergen zu reviewen und zu dokumentieren (PR kann mit Issue verlinkt werden)
-- Ein PR sollte nur erstellt werden, wenn das Feature gelöst ist und das Ganze auf die Lauffähigkeit überprüft wurde
-- Wenn eine andere Person den Feature-Branch gereviewt hat und danach das "Approval" gibt, kann der Branch in den Master gemergt werden
+- Goal of a PR is to review the codechanges, document them (PR should be also linked with issue) and have an integration test 
+- Please only create a PR when the feature is resolved in your opinion and you have made a short test if everything works as expected
+- If one person has done the review for the feature-branch the PR can be merged --> means the code changes will visible on the target branch (master)
