@@ -15,7 +15,7 @@
 - working with issues
     - should be created in MetaAutoML-Repo
 - Master Branches should be ALWAYS runable
---> for this goal we work in feature branches until Issue/Feature is finishedarbeiten:
+--> for this goal we work in feature branches until Issue/Feature is finished:
 ## Feature Branch
 - A feature-branch is related to one issue
 - the target branch for this feature-branch is the master, therefore it is recommended to branch out from it
