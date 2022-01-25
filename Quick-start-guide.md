@@ -17,20 +17,27 @@ Open the command line on the freshly installed ubuntu distro and [install make](
 
 # 2. Clone the project
 Clone the [MetaAutoML](https://github.com/hochschule-darmstadt/MetaAutoML) repository:
+
 `git clone git@github.com:hochschule-darmstadt/MetaAutoML.git`
 
 Clone its submodules recursively:
+
 `git submodule update --init --recursive`
 
 The submodules are now initialized to a specific commit that the MetaAutoML meta repository points to. This MIGHT NOT BE THE LATEST COMMIT of the submodules. If you like to pull the latest commit of submodules you must first check out an already existing branch in the submodule, because it will initially be in detached state.
 To start check out the main branch:
+
 `git checkout main`
 
 Then you need to pull the latest changes of that branch:
+
 `git pull origin main`
 
 **Hint:** On Windows there are occasionally problems using git@github.com as it is a ssh connection and, if not set up properly, will produce errors.
-If these errors occur you can exchange `git@github.com:` in the URL with `https://github.com/` for example `git clone git@github.com:hochschule-darmstadt/MetaAutoML.git` becomes `git clone https://github.com/hochschule-darmstadt/MetaAutoML.git`.
+If these errors occur you can exchange `git@github.com:` in the URL with `https://github.com/` for example: 
+
+`git clone git@github.com:hochschule-darmstadt/MetaAutoML.git` becomes `git clone https://github.com/hochschule-darmstadt/MetaAutoML.git`.
+
 This can be done on the git clone call as well as for the submodules. The submodule URL's are stored in the [.gitmodules](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/.gitmodules) file.
 
 # 3. Run the project
@@ -38,7 +45,9 @@ After the project is successfully cloned it can be run via Makefile or by runnin
 
 ## Makefile
 Run (in the WSL2 shell) 
+
 `make compose-up-rebuild-with-frontend` 
+
 for a quick start. This command will build and start both the front- and backend.
 After the build is finished the output of the AutoML's can be viewed in the console. 
 The frontend is reachable through the browser on 
@@ -57,15 +66,24 @@ For quick and easy testing there is a frontend dummy.
 This is a python script from which grpc commands can be sent to the backend to quickly run configurations. This dummy is located [here](https://github.com/hochschule-darmstadt/MetaAutoML-Diverse/tree/5c34679a1167ec979ac1c5230886059108d3849a/Helper/frontend_dummy) within the \util\MetaAutoML-Diverse\Helper\frontend_dummy\ folder. This dummy can be run either within a docker container or locally.
 
 **Within a docker container**: 
+
     run `make compose-up-rebuild-with-dummy`
+
     A shell will open. Within that shell run:
+
     `python dummy.py start-automl`
+
     This will start a classification task with all AutoML adapters on the titanic dataset.
 
 **Run locally**
+
     run `make compose-up-rebuild-backend`
+
     This will start the controller and all the AutoML adapters.
-    Then, whithin the \util\MetaAutoML-Diverse\Helper\frontend_dummy\ folder run `python dummy.py start-automl`
+    Then, whithin the \util\MetaAutoML-Diverse\Helper\frontend_dummy\ folder run 
+
+    `python dummy.py start-automl`
+
     This will start a classification task with all AutoML adapters on the titanic dataset.
 
 Alternatively you can run the dummy.py file with the `help` argument to show additional commands.
