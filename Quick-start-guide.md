@@ -36,7 +36,11 @@ Then you need to pull the latest changes of that branch:
 **Hint:** On Windows there are occasionally problems using git@github.com as it is a ssh connection and, if not set up properly, will produce errors.
 If these errors occur you can exchange `git@github.com:` in the URL with `https://github.com/` for example: 
 
-`git clone git@github.com:hochschule-darmstadt/MetaAutoML.git` becomes `git clone https://github.com/hochschule-darmstadt/MetaAutoML.git`.
+`git clone git@github.com:hochschule-darmstadt/MetaAutoML.git` 
+
+becomes 
+
+`git clone https://github.com/hochschule-darmstadt/MetaAutoML.git`.
 
 This can be done on the git clone call as well as for the submodules. The submodule URL's are stored in the [.gitmodules](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/.gitmodules) file.
 
@@ -51,14 +55,20 @@ Run (in the WSL2 shell)
 for a quick start. This command will build and start both the front- and backend.
 After the build is finished the output of the AutoML's can be viewed in the console. 
 The frontend is reachable through the browser on 
+
 [http://host.docker.internal:53415/](http://host.docker.internal:53415/) 
+
 username: **user**, password: **user123**
+
 Here you can try out MetaAutoML either with the provided sample dataset or upload your own.
 
 ## Without make
 This project can be run without make. The makefile simply executes a series of commands to ensure the docker containers (containing the AutoML adapters and the frontend) start smoothly. 
-Therefore, in order to run this project without make run `docker-compose -f docker-compose.yml -f docker-compose-frontend.yml up` for quickly 
-starting the front- and backend.
+Therefore, in order to run this project without make run 
+
+`docker-compose -f docker-compose.yml -f docker-compose-frontend.yml up` 
+
+for quickly starting the front- and backend.
 Alternatively you can look into the makefile for the executed commands in order to replicate them.
 
 ## Frontend dummy
