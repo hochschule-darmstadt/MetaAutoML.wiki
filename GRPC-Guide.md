@@ -104,7 +104,8 @@ This configurations contains all parameters needed by the adapter.
 ```
 
 # Change interface description
-To change this interface or add new parameters the `*_pb2_*` files have to be regenerated and replaced this is done as follows:
+To change this interface or add new parameters the `*_pb2_*` files have to be regenerated and replaced. 
+This is done as follows:
 
 ## 1 Change the proto files
 Firstly the `.proto` files have to be changed with the desired adjustments. These files can be found in [/util/MetaAutoML-Diverse/Helper/RPC](https://github.com/hochschule-darmstadt/MetaAutoML-Diverse/tree/main/Helper/RPC). `Controller.proto` contains the communication specification between the frontend and the controller. `Adapter.proto` contains the communication between the controller and the adapters.
@@ -116,7 +117,7 @@ After changing the proto files run the `GenerateRPC.cmd` batch file.
 This file executes two commands (one for the controller files one for the adapters) to generate the gRPC files and places them into the /adapter and /controller subfolders. 
 
 ## 3 Replace the old gRPC files
-Copy the generated files into their locations within the adapters, the controller and the frontend dummy.
+Copy the generated files into their locations within the adapters, the controller and the frontend dummy and replace the old files with them.
 
 ## 4 Provide the proto file to the frontend
 The BlazorBoilderplate frontend does not use the generated gRPC files but instead uses its own copy of the Controller.proto.
