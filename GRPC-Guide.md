@@ -1,55 +1,56 @@
 # Was ist gRPC?
-[GRPC](https://de.wikipedia.org/wiki/GRPC) ist ein Protokoll zum Aufruf von Funktionen in verteilten Computersystemen über HTTP und Protocol Buffers. 
-MetaAtoML nutzt gRPC für die Kommunikation zwischen den einzelenen Komponenten (Docker Containern) also z.B. dem Frontend, dem Controller und den Adaptern.
-Welche Funktionen aufgerufen werden können und welche Parameter diese akzeptieren wird mittels einer Schnittstellenbeschreibungssprache festgelegt. Diese Scripte finden sich im Controller und den Adaptern, benamt nach dem Muster 
+[GRPC](https://en.wikipedia.org/wiki/GRPC) ist a protocol for remotely callinf functions in distributed computer systems over HTTP and protocol buffers. 
+MetaAutoML uses gRPC for the communication between its components (Docker containers) so e.g. the frontend, the controller and the adapters.
+Which functions can be called aswell as their parameters is specified in a interface description language. These scripts can be found in the controllers and adapters and are named like
 
-`<Controller/Adapter>_pb2.py` und `<Controller/Adapter>_pb2_grpc.py.`
+`<Controller/Adapter>_pb2.py` and `<Controller/Adapter>_pb2_grpc.py.`
 
-**DIESE DATEIEN SIND AUTOMATISCH GENERIERT UND SOLLTEN NICHT MANUELL GEÄNDERT WERDEN**
+**THESE FILES ARE AUTOMATICALLY GENERATED AND SHOULD NEVER BE CHANGED MANUALLY**
 
-Wie die Schnittstellenbeschreibung geändert werden kann ist unter dem Punkt "Schnittstellenbeschreibung anpassen" vermerkt.
+How this interface can be changed is described under "Change interface description".
 
-# Beispielhafter Aufbau des Requests:
-Hier beschrieben ist der Aufbau der Kommunikation vom Frontend (oder dem dummy) an den Controller wenn ein neuer Trainingsrun gestartet werden soll sowie die json Konfiguration mit der ein Adapter gestartet wird.
-Übertragen werden unter anderem Informationen und Konfiguration des zu trainierenden Datensets sowie welche AutoMLs verwendet werden sollen. Diese Informationen werden damm vom Controller verarbeitet und die für einen Adapter relevanten Informationen in einem json File gespeichert. Dieses File wird dann an die Adapter gesendet die darauf basierend dann einen Run starten.
-Die Parameter sind unten kommentiert, diese sind entweder Standard Datentypen oder custom Objekte.
+# Example request:
+Described here is the communication between the frontend (or the frontend dummy) and the controller and the controller and its adapters when a new training run is started. It details the gRPC request sent by the frontend to the contoller and the run configuration for the adapter sent from the controller to a AutoML adapter (in this case Auto-PyTorch).
+The data sent from frontend to controller consists among other things of information about the dataset to train or which adapters to use. All relevant information for the adapters then get processed by the controller and formatted into a .json format. This json data is detailed below, it gets sent by another gRPC request from the controller to the adapters which then start a run based on this job data.
 
-**Note:** Dies sind **nicht** alle vorhandenen gRPC Requests. Dies dient nur zur Veranschaulichung eines prominenten Requests.
+The parameters which can be sent by gRPC can be either standard data types (like string or int) or custom datatypes (messages) which have to be specified separately both are detailed below.
+
+**Note:** These are **not** all gRPC requests used by MetaAutoML. This is just an example of the gRPC specification.
 
 ## Frontend -> Controller
-Der StartAutoMLProcessRequest wird vom Frontend (oder vom dummy.py) an den Controller gesendet.
+The StartAutoMLProcessRequest is sent by the frontend (or the dummy.py) to the controller. This specification stems from the `Controller.proto` file.
 ```
 message StartAutoMLprocessRequest {
-  string dataset = 1;                                  //Name des zu verwendenden Datensets
-  MachineLearningTask task = 2;                        //Welcher Task soll absolviert werden (1 = classification, 2 = regression)
-  AutoMLConfigurationTabularData tabularConfig = 3;    //Custom Objekt, siehe unten
-  repeated string requiredAutoMLs = 4;                 //Namen der zu verwendenden AutoML's, der Datentyp repeated string repräsentiert ein String Array
-  AutoMLRuntimeConstraints runtimeConstraints = 5;     //Custom Objekt, siehe unten
-  map<string, string> fileConfiguration = 6;           //Konfiguration für panda's read_csv
-  TestConfiguration testConfig = 7;                    //Custom Objekt, siehe unten
-  string metric = 8;                                   //Welche Metrik optimiert werden soll (bspw. "accuracy")
+  string dataset = 1;                                  //Name of the dataset to use
+  MachineLearningTask task = 2;                        //Which task should be done (1 = classification, 2 = regression)
+  AutoMLConfigurationTabularData tabularConfig = 3;    //Custom object, see below
+  repeated string requiredAutoMLs = 4;                 //Names of the AutoMLs to use. repeated string represents a string array
+  AutoMLRuntimeConstraints runtimeConstraints = 5;     //Custom object, see below
+  map<string, string> fileConfiguration = 6;           //Configuration for panda's read_csv
+  TestConfiguration testConfig = 7;                    //Custom object, see below
+  string metric = 8;                                   //Which metric shall be optimized (e.g. "accuracy")
 }
 
-// Konfiguration des train/test splits
+// Configuration of the train/test split
 message TestConfiguration {
   float split_ratio = 1;
   SplitMethod method = 2;
   int32 random_state = 3;
 }
 
-// Runtime constraints, entweder Iterationen oder Zeitlimit
+// Runtime constraints, either iterations or time limit
 message AutoMLRuntimeConstraints {
     int32 runtime_limit = 1;
     int32 max_iter = 2;
 }
 
-// Konfiguration welche Spalte optimiert werden soll sowie eine Map der Spalten und Datentypen des Datensets
+// Configuration which column should be trained aswell as a map of all columns and their data types
 message AutoMLConfigurationTabularData {
 	AutoMLTarget target = 1;
 	map<string, DataType> features = 2;
 }
 
-// Die Konfiguration der zu optimierenden Spalte, wird verwendet in AutoMLConfigurationTabularData
+// Detailed configuration of the target and its datatype. Used by AutoMLConfigurationTabularData
 message AutoMLTarget {
     string target = 1;
     DataType type = 2;
@@ -57,8 +58,9 @@ message AutoMLTarget {
 ```
 
 ## Controller -> Adapter
-Nachdem der Controller den StartAutoMLProcessRequest gRPC call erhalten hat verarbeitet er ihn und schickt darauf hin einen gRPC call an die Adapter. Dieser Request **enthält** folgende json Konfiguration:
-Mit dieser Konfiguration wird dann der einzelne Adapter aufgerufen.
+After the controller recieves the StartAutoMLProcessRequest gRPC call it processes the contained information and sends it to the specified Adapters.
+This is done using another gRPC call. This call **contains** the following json configuration:
+This configurations contains all parameters needed by the adapter.
 
 ```json
 {
@@ -101,4 +103,18 @@ Mit dieser Konfiguration wird dann der einzelne Adapter aufgerufen.
 }
 ```
 
-# Schnittstellenbeschreibung anpassen
+# Change interface description
+To change this interface or add new parameters the `*_pb2_*` files have to be regenerated and replaced this is done as follows:
+
+## 1 Change the proto files
+Firstly the `.proto` files have to be changed with the desired adjustments. These files can be found in [/util/MetaAutoML-Diverse/Helper/RPC](https://github.com/hochschule-darmstadt/MetaAutoML-Diverse/tree/main/Helper/RPC). `Controller.proto` contains the communication specification between the frontend and the controller. `Adapter.proto` contains the communication between the controller and the adapters.
+
+These files are easily readable (the code example under Frontend -> Controller is an excerpt of the Controller.proto file) and can be changed.
+
+## 2 Regenerate the gRPC files
+After changing the proto files run the `GenerateRPC.cmd` batch file.
+This file executes two commands (one for the controller files one for the adapters) to generate the gRPC files and places them into the /adapter and /controller subfolders. 
+
+## 3 Replace the old gRPC files
+Copy the generated files into their locations within the adapters and the controller.
+
