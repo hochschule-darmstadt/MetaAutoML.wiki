@@ -1,4 +1,4 @@
-# Was ist gRPC?
+# What is gRPC?
 [GRPC](https://en.wikipedia.org/wiki/GRPC) ist a protocol for remotely callinf functions in distributed computer systems over HTTP and protocol buffers. 
 MetaAutoML uses gRPC for the communication between its components (Docker containers) so e.g. the frontend, the controller and the adapters.
 Which functions can be called aswell as their parameters is specified in a interface description language. These scripts can be found in the controllers and adapters and are named like
