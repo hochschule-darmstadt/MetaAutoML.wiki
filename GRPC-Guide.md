@@ -120,5 +120,5 @@ Copy the generated files into their locations within the adapters, the controlle
 
 ## 4 Provide the proto file to the frontend
 The BlazorBoilderplate frontend does not use the generated gRPC files but instead uses its own copy of the Controller.proto.
-Therefore, to make the frontend use the changed configuration copy the Controller.proto file to [https://github.com/hochschule-darmstadt/MetaAutoML-Frontend/tree/master/src/Shared/BlazorBoilerplate.Constants/Protos](https://github.com/hochschule-darmstadt/MetaAutoML-Frontend/tree/master/src/Shared/BlazorBoilerplate.Constants/Protos).
+Therefore, to make the frontend use the changed configuration copy the Controller.proto file to [MetaAutoML-Frontend/tree/master/src/Shared/BlazorBoilerplate.Constants/Protos](https://github.com/hochschule-darmstadt/MetaAutoML-Frontend/tree/master/src/Shared/BlazorBoilerplate.Constants/Protos).
 
