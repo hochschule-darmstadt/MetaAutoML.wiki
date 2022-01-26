@@ -14,7 +14,7 @@ Hier beschrieben ist der Aufbau der Kommunikation vom Frontend (oder dem dummy) 
 Übertragen werden unter anderem Informationen und Konfiguration des zu trainierenden Datensets sowie welche AutoMLs verwendet werden sollen. Diese Informationen werden damm vom Controller verarbeitet und die für einen Adapter relevanten Informationen in einem json File gespeichert. Dieses File wird dann an die Adapter gesendet die darauf basierend dann einen Run starten.
 Die Parameter sind unten kommentiert, diese sind entweder Standard Datentypen oder custom Objekte.
 
-**Note:** Dies nicht **nicht** alle vorhandenen gRPC requests. Dies dient nur zur Veranschaulichung eines prominenten Requests.
+**Note:** Dies sind **nicht** alle vorhandenen gRPC Requests. Dies dient nur zur Veranschaulichung eines prominenten Requests.
 
 ## Frontend -> Controller
 Der StartAutoMLProcessRequest wird vom Frontend (oder vom dummy.py) an den Controller gesendet.
@@ -58,6 +58,8 @@ message AutoMLTarget {
 
 ## Controller -> Adapter
 Nachdem der Controller den StartAutoMLProcessRequest gRPC call erhalten hat verarbeitet er ihn und schickt darauf hin einen gRPC call an die Adapter. Dieser Request **enthält** folgende json Konfiguration:
+Mit dieser Konfiguration wird dann der einzelne Adapter aufgerufen.
+
 ```json
 {
 	"file_name": "titanic_train_1.csv", 
@@ -98,3 +100,5 @@ Nachdem der Controller den StartAutoMLProcessRequest gRPC call erhalten hat vera
 	"metric": ""
 }
 ```
+
+# Schnittstellenbeschreibung anpassen
