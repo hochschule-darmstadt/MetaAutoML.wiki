@@ -1,4 +1,7 @@
 # Introduction
+
+This is meant to be a guide on how to participate to this project in terms of git-workflow and coding guidelines.
+
 # Git Workflow
 ## Clone
 ### Recursive Clone
