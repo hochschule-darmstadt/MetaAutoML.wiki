@@ -6,10 +6,9 @@ As a supplementary resource you can also read [this publication](https://books.g
 
 # Architecture Overview
 
-[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/59-add-images-for-wiki/docs/images/OMA-ML-publication-fig4.png|Fig. 5 in OMA-ML Paper]]
+[[url|Fig. 5 in OMA-ML Paper]]
 
-    -> Fig. 5 Paper
-    -> Fig. 7 Paper 
+[[url|Fig. 7 in OMA-ML Paper]]
 
 # Repository Structure
 
@@ -22,7 +21,8 @@ As a supplementary resource you can also read [this publication](https://books.g
 # Frontend
 
 ## Overview
- Sitemap (aus Wireframes Dokument)
+
+[[url|Sitemap for Frontend]]
 
 - Please insert an UML diagram of the relevant components of the frontend here.
 
@@ -31,7 +31,9 @@ As a supplementary resource you can also read [this publication](https://books.g
 # Controller
 
 ## Overview
-        -> Fig. 6 Paper 
+
+[[url|Fig. 6 in OMA-ML Paper]]
+
 ## GRPC
 ## Managers
 ## app-data
@@ -46,4 +48,4 @@ As a supplementary resource you can also read [this publication](https://books.g
 ## Data Model
         -> aus Wireframes Dokument 
 ## ML Ontology
-        -> Fig. 4 Paper 
+[[url|Fig. 4 in OMA-ML Paper]]
