@@ -1,4 +1,34 @@
 # Introduction
 # Git Workflow
+## Clone
+### Recursive Clone
+- git clone --recurse-submodules -j8 git@github.com:hochschule-darmstadt/MetaAutoML.git
+### Init Submodules after "normal" clone
+- cd {MetaAutoML-Path}
+- git submodule init
+- git submodule update --init --recursive
+
+## Pull submodules
+- git pull --recurse-submodules
+
+
+# HOW TO INTEGRATE
+- working with issues
+    - should be created in MetaAutoML-Repo
+- Master Branches should be ALWAYS runable
+--> for this goal we work in feature branches until Issue/Feature is finished:
+## Feature Branch
+- A feature-branch is related to one issue
+- the target branch for this feature-branch is the master, therefore it is recommended to branch out from it
+- In this feature-branch we will do all of our changes
+- Before we can make the changes visible on the master we need to make sure that all of our code is still runable:
+##  Testing
+- test framework still under development --> custom test
+- After a successful check we can create a Pull-Request:
+## Pull-Request (PR)
+- Goal of a PR is to review the codechanges, document them (PR should be also linked with issue) and have an integration test 
+- Please only create a PR when the feature is resolved in your opinion and you have made a short test if everything works as expected
+- If one person has done the review for the feature-branch the PR can be merged --> means the code changes will visible on the target branch (master)
+
 # Coding Guidelines
--> Link auf PEP8 
+In this project we want to follow the [PEP 8 -- Style Guide for Python Code](https://www.python.org/dev/peps/pep-0008/)
