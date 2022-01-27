@@ -6,9 +6,9 @@ As a supplementary resource you can also read [this publication](https://books.g
 
 # Architecture Overview
 
-[[url|Fig. 5 in OMA-ML Paper]]
+[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/OMA-ML-publication-fig5.png|Fig. 5 in OMA-ML Paper]]
 
-[[url|Fig. 7 in OMA-ML Paper]]
+[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/OMA-ML-publication-fig7.png|Fig. 7 in OMA-ML Paper]]
 
 # Repository Structure
 
@@ -22,7 +22,7 @@ As a supplementary resource you can also read [this publication](https://books.g
 
 ## Overview
 
-[[url|Sitemap for Frontend]]
+[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/sitemap.png|Sitemap for Frontend]]
 
 - Please insert an UML diagram of the relevant components of the frontend here.
 
@@ -32,7 +32,7 @@ As a supplementary resource you can also read [this publication](https://books.g
 
 ## Overview
 
-[[url|Fig. 6 in OMA-ML Paper]]
+[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/OMA-ML-publication-fig6.png|Fig. 6 in OMA-ML Paper]]
 
 ## GRPC
 ## Managers
@@ -48,4 +48,4 @@ As a supplementary resource you can also read [this publication](https://books.g
 ## Data Model
         -> aus Wireframes Dokument 
 ## ML Ontology
-[[url|Fig. 4 in OMA-ML Paper]]
+[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/OMA-ML-publication-fig4.png|Fig. 4 in OMA-ML Paper]]
