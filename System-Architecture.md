@@ -1,5 +1,12 @@
 # Introduction
+
+This page shall give you an overview of the architecture of this project as well as of the repositories.  
+Having read this you should have a solid basis to understand and contribute to this project.  
+As a supplementary resource you can also read [this publication](https://books.google.de/books?id=fVw0EAAAQBAJ&pg=PA126&lpg=PA126&dq=omaml+zender+humm&source=bl&ots=QN-3nLIEdp&sig=ACfU3U336uCEdC9G-IqBmdCn-zKT9SlAdA&hl=de&sa=X&ved=2ahUKEwjYkuL9udH1AhV_g_0HHZv2CNQQ6AF6BAgCEAM#v=onepage&q=omaml%20zender%20humm&f=false). Most of the screenshots are also taken from here.
+
 # Architecture Overview
+
+
 
     -> Fig. 5 Paper
     -> Fig. 7 Paper 
@@ -15,10 +22,11 @@
 # Frontend
 
 ## Overview
-        -> Sitemap (aus Wireframes Dokument)
-            ~ https://docs.google.com/document/d/1V7wQZGMW-KqI8E1d2V-lhVobLdY1R9-YfhOil0eA6ac/edit#heading=h.vmvgiuwa6bqc 
-        -> UML Diagram of Components 
-    <weitere Abschnitte?> 
+ Sitemap (aus Wireframes Dokument)
+
+- Please insert an UML diagram of the relevant components of the frontend here.
+
+- Frontend specialists, please add further subchapters here as needed.
 
 # Controller
 
