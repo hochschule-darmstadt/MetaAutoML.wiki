@@ -6,7 +6,7 @@ As a supplementary resource you can also read [this publication](https://books.g
 
 # Architecture Overview
 
-
+[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/59-add-images-for-wiki/docs/images/OMA-ML-publication-fig4.png|Fig. 5 in OMA-ML Paper]]
 
     -> Fig. 5 Paper
     -> Fig. 7 Paper 
