@@ -103,15 +103,26 @@ A page where information about the privacy policy is being shown. [e-recht24](ht
 
 ## GRPC
 
-## AutoMLSession
-
 ## Managers
+
+### ControllerManager
+Has a Method for every GRPC request. Upon receiving a request this class generates the Response Object and either starts the Managers needed to fill the response or if there is no manager for the requests performs it itself. 
+
+Creates the RdfManager and StructuredDataManager (also starts CsvManger methods but they are all static). Has a Sessions Dictionary with all the Sessions created in the current runtime.
+
+Following an overview of the methods and interactions between the Managers:
+![](file:///home/alex/Downloads/Untitled%20Diagram.drawio.png)
+
+### StructuredDataManager
+This class is responsible for executing structured data AutoML sessions. It starts a new Session by creating AutoMLManagers for every AutoML specified in the request. It creates and returns the AutomlSession Object which is 
 
 ### AutoMLManager
 
 ### CsvManager
 
 ### RdfManager
+
+## AutoMLSession
 
 ## app-data
 
