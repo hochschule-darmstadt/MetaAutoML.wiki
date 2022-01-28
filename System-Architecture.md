@@ -102,7 +102,7 @@ A page where information about the privacy policy is being shown. [e-recht24](ht
 [[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/OMA-ML-publication-fig6.png|Fig. 6 in OMA-ML Paper]]
 
 ## GRPC
-Is used as a communication Method... controller.proto + adapter.proto verlinken
+Is used as a communication Method... controller.proto + adapter.proto GRPC GUide von David verlinken?
 
 ## Managers
 Implement the core functionality of the Controller. Following is an overview of the methods and interactions between the Managers:
