@@ -102,7 +102,17 @@ A page where information about the privacy policy is being shown. [e-recht24](ht
 [[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/OMA-ML-publication-fig6.png|Fig. 6 in OMA-ML Paper]]
 
 ## GRPC
+
+## AutoMLSession
+
 ## Managers
+
+### AutoMLManager
+
+### CsvManager
+
+### RdfManager
+
 ## app-data
 
 # AutoML Adapters
