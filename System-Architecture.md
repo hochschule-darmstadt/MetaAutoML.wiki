@@ -111,7 +111,7 @@ Has a Method for every GRPC request. Upon receiving a request this class generat
 Creates the RdfManager and StructuredDataManager (also starts CsvManger methods but they are all static). Has a Sessions Dictionary with all the Sessions created in the current runtime.
 
 Following an overview of the methods and interactions between the Managers:
-![](file:///home/alex/Downloads/Untitled%20Diagram.drawio.png)
+[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/ControllerManager.drawio.png|ControllerManager Structure]]
 
 ### StructuredDataManager
 This class is responsible for executing structured data AutoML sessions. It starts a new Session by creating AutoMLManagers for every AutoML specified in the request. It creates and returns the AutomlSession Object which is 
