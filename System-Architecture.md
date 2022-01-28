@@ -20,13 +20,66 @@ As a supplementary resource you can also read [this publication](https://books.g
 
 # Frontend
 
-## Overview
+## WebApp
+The Presentation-Layer for "AutoML" project has been written using
+C# Blazor with [Blazorboilerplate template](https://blazor-boilerplate.readthedocs.io/en/latest/index.html)
+as a base.
+The Application focuses on following functionalities:
+- Uploading datasets
+- Editing and configuring training models for uploaded datasets
+- Comparing results between models and downloading model pipelines
 
+## Pages
 [[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/sitemap.png|Sitemap for Frontend]]
 
-- Please insert an UML diagram of the relevant components of the frontend here.
+Following pages are implemented:
+- Datasets
+- Dataset
+- Training
+- Model
+- Help & Support
+- Imprint
+- Privacy
 
-- Frontend specialists, please add further subchapters here as needed.
+All pages have same main layout, which consists of:
+- MatDrawerContainer:OMA ML app name and
+  Datasets button with icon, when click user will be navigated
+  to datasets page.
+- MatAppBarContainer: There are our project claim and 2 dropdown menu buttons. One
+  for user and another for project information.
+
+### Datasets
+The default entrypoint of the website after the login. It consists of:
+- Add-Dataset button: Whenever user click this button, a UploadTabularDataset
+  dialog will be shown, where user can add a new dataset.
+- DatasetTable: A Table show all uploaded datasets with its information.
+  User can click on menu button to train oder delete it. Otherwise user can also
+  click on dataset name to directly go to its models.
+- UploadTabularDataset: a Dialog for uploading dataset.
+
+### Dataset
+
+### Training
+
+### Model
+
+### Help & Support
+Here the abstract of the underlying paper "An Ontology-Based Concept for Meta AutoML" is displayed.
+A link to the full paper is given as well.
+
+### Imprint
+A page where legal texts are shown. [e-recht24](https://www.e-recht24.de/) was used to create the page.
+
+### Privacy
+A page where information about the privacy policy is being shown. [e-recht24](https://www.e-recht24.de/) was used to create the page.
+
+## Components
+
+### DisplayTabularDataset
+
+### TaskConfiguration 
+
+(maybe some of these: DTOs, Managers, Controllers, ApiClient)
 
 # Controller
 
