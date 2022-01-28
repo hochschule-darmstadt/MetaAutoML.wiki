@@ -102,27 +102,30 @@ A page where information about the privacy policy is being shown. [e-recht24](ht
 [[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/OMA-ML-publication-fig6.png|Fig. 6 in OMA-ML Paper]]
 
 ## GRPC
+Is used as a communication Method... controller.proto + adapter.proto verlinken
 
 ## Managers
-
+Implement the core functionality of the Controller. Following is an overview of the methods and interactions between the Managers:
+[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/ControllerManager.drawio.png|ControllerManager Structure]]
 ### ControllerManager
 Has a Method for every GRPC request. Upon receiving a request this class generates the Response Object and either starts the Managers needed to fill the response or if there is no manager for the requests performs it itself. 
 
 Creates the RdfManager and StructuredDataManager (also starts CsvManger methods but they are all static). Has a Sessions Dictionary with all the Sessions created in the current runtime.
 
-Following an overview of the methods and interactions between the Managers:
-[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/ControllerManager.drawio.png|ControllerManager Structure]]
-
 ### StructuredDataManager
-This class is responsible for executing structured data AutoML sessions. It starts a new Session by creating AutoMLManagers for every AutoML specified in the request. It creates and returns the AutomlSession Object which is 
+This class is responsible for executing structured data AutoML sessions. It starts a new Session by creating AutoMLManagers for every AutoML specified in the request. It creates and returns the AutomlSession Object which is added to the Sessions Dictionary in the ControllerManager.
 
 ### AutoMLManager
+Starts new AutoMl runs or tests an existing AutoMl via GRPC Requests to the Adapter. We have subclasses for every AutoMl we support with specific configuration. Right now the only difference between the AutoMLManagers is the automl_service_host and automl_service_port.
 
 ### CsvManager
+Csv Manager is a static class, which implements reading a dataset(in csv format), reading the column names, and identifying the datatype and possible conversions of a column.
 
 ### RdfManager
+The RdfManager is used to interact with the ML Ontology. It Implements the queries used to retrieve information of the ontology. The current implemented queries can be seen in the Controller Manager Overview.
 
 ## AutoMLSession
+Implements the Session of an AutoMl run. Including the configuration and results of all run AutoMls. Right now this Object only resides in memory. In the future we want to persist this into our database.
 
 ## app-data
 
