@@ -42,26 +42,40 @@ Following pages are implemented:
 - Privacy
 
 All pages have same main layout, which consists of:
-- MatDrawerContainer:OMA ML app name and
-  Datasets button with icon, when click user will be navigated
-  to datasets page.
-- MatAppBarContainer: There are our project claim and 2 dropdown menu buttons. One
-  for user and another for project information.
+- MatDrawerContainer: OMA ML app name and
+  "Datasets" entry, which will navigate to the datasets page.
+- MatAppBarContainer: Contains user and general dropdown menu with link to "About", "Imprint" and "Privacy".
 
 ### Datasets
 The default entrypoint of the website after the login. It consists of:
-- Add-Dataset button: Whenever user click this button, a UploadTabularDataset
-  dialog will be shown, where user can add a new dataset.
-- DatasetTable: A Table show all uploaded datasets with its information.
-  User can click on menu button to train oder delete it. Otherwise user can also
-  click on dataset name to directly go to its models.
-- UploadTabularDataset: a Dialog for uploading dataset.
+- "Add Dataset" button: Whenever user click this button, a dialog will be shown, where user can upload a new dataset.
+- DatasetTable: This table shows all uploaded datasets with details about them.
+  The user can click on the menu button to train oder delete the dataset. Otherwise, the user can also
+  click on the dataset name and directly go to its trained models.
 
 ### Dataset
+The dataset page contains the name of the current dataset and two separate tabs.
 
+#### Train tab
+Here the user can see example rows of the dataset and manually change the datatype of columns if he  wants to. By default, they are assumed by the controller.  
+By clicking next the user reaches step 2, the configuration. The configuration includes essential options and advanced settings.
+Essential option are the desired machine learning task and the target column.
+Under advanced options the user can decide which AutoML solution he wants to use and set a time limit.
+After starting the training he is redirected to the training page for the current training.
+
+#### Models tab
+The models tab shows a table of all trained models for the currently selected dataset. The user can click on a model or the menu to get redirected to this models page.
+By clicking on the first column, training, he gets to the trainings page.
 ### Training
+The training page consists of two tabs, a leaderboard tab and a configuration tab. The latter displays all settings with witch the training was started.
+The leaderboard tab shows all AutoMLs used in the current training, their status and other metrics. A click on a model or under menu on "More" leads to the model page.
 
 ### Model
+The model page consists of four tabs, overview, configuration, details and predict.
+The first tab shows a short overview of the model like the AutoML, ML library, score. There is also a download button with which a user can download the model pipeline. 
+The second tab, configuration, shows the settings used to start the training to which this model belongs. 
+The third tab displays the output which the AutoML returned. 
+Under the fourth tab, predict, a user can choose ot upload a new file to use the current model. The result of the prediction can also be downloaded.
 
 ### Help & Support
 Here the abstract of the underlying paper "An Ontology-Based Concept for Meta AutoML" is displayed.
