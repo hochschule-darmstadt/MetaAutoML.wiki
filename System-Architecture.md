@@ -94,7 +94,19 @@ A page where information about the privacy policy is being shown. [e-recht24](ht
 ### TaskConfiguration 
 
 (maybe some of these: DTOs, Managers, Controllers, ApiClient)
-
+## Handling data from backend.
+For communication between frontend and backend, we use gRPC. Here are some important information about that and how to work with it.
+### DTOs
+We use Dto (Data Transfer Objects) for any object moved between frontend and backend. That means:
+- All messages from proto file need to be implemented as Dto and store in MetaAutoML-Frontend/src/Shared/BlazorBoilerplate.Shared/Dto .
+- Frontend/src/Shared/BlazorBoilerplate.Shared/Services: the ApiClient can be found here, requires expansion for new API calls
+### BlazorBoilerplate.Server
+- MetaAutoML-Frontend/src/Server/BlazorBoilerplate.Server/
+    - Controllers: containing the API controllers which are used by the frontend itself
+    - Managers: called by the controllers to execute specific actions
+    - Startup.cs: add new manager services here
+- MetaAutoML-Frontend/src/Shared/BlazorBoilerplate.Infrastructure/Server/
+    - .: Interface definitions for the managers are saved here
 # Controller
 
 ## Overview
