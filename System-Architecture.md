@@ -40,8 +40,13 @@ NOTE: option 2 might actually be the much better option. But Alexander Zender ha
 
 # Containerization
 
-TODO: macht Jonas
-    -> Docker, Docker compose, Kybernetes 
+# Containerization
+
+In the MetaAutoML project all components (Frontend, Controller, Adapters) shall eventually run in separate docker containers. The docker containers can then be deployed to a kubernetes cluster. This allows us to have an unlimited amount of adapters running if there is a cluster with the necessary power available. However for local tests we also use docker-compose, which will start the system just like it would be started in the kubernetes cluster, but locally. Having this setup we want to be able to test the application locally and verifying it works correctly. The advantage over a local setup is that if the system is running correctly in docker-compose, it will also run correctly in kubernetes (the target platform). However, if it runs correctly in a local installation without docker, we have no guarantee that is will also work in the kubernetes cluster, because the outcome is then dependent on e.g. the OS and configuration on the developers machine. The downside of using the docker-compose setup is, however, that debugging is quite tedious. Therefore some developers prefer having a local setup for what they are working on, which can be debugged more easily and then before opening the PR use the docker-compose setup to verify everything works as expected.  
+
+In the following we will give some more detailed information of how and where the containerization setup is defined.
+
+TODO: jonas will do this
 
 # Frontend
 
