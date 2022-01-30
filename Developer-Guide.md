@@ -15,7 +15,7 @@ This is meant to be a guide on how to participate to this project in terms of gi
 - git pull --recurse-submodules
 
 
-# HOW TO INTEGRATE
+# How To Integrate
 - working with issues
     - should be created in MetaAutoML-Repo
 - Master Branches should be ALWAYS runable
