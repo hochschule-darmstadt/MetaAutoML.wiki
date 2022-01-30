@@ -273,7 +273,7 @@ Therefore, to make the frontend use the changed configuration copy the Controlle
 
 ## Managers
 Implement the core functionality of the Controller. Following is an overview of the methods and interactions between the Managers:
-[[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/ControllerManager.drawio.png|ControllerManager Structure]]
+[[https://github.com/hochschule-darmstadt/MetaAutoML-Controller/tree/main/docs/images/ControllerManager.drawio.png|ControllerManager Structure]]
 ### ControllerManager
 Has a Method for every GRPC request. Upon receiving a request this class generates the Response Object and either starts the Managers needed to fill the response or if there is no manager for the requests performs it itself. 
 
