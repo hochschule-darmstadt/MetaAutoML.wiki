@@ -274,10 +274,37 @@ In practice this folder is mounted as a volume for shared use between the contro
 The adapters contain the implementations of the used AutoML solutions. They provide an interface for the gRPC requests sent by the controller in order to start their AutoML solution with the provided configuration. 
 
 ## Overview
+Currently each adapter is integrated as a git submodule and is saved as a standalone git repository. This is not optimal and should be refactored in the future as it makes issue tracking harder and it means that each adapter consists mostly of duplicate code.
+Ideally a future structure would collect all code shared by all adapters and only have individual code where necessary.
 
+The current structure is as follows:
+The adapter is contained in a Docker container exposing a specific port unique to this autoML. Which port each adapter uses is specified within its Dockerfile and should not be changed (as the controller has to know the port and cannot search for it).
+
+A typical training run consists of several steps:
+* The adapter receives a run configuration (refer section GRPC) from the controller and saves it as a job.json file.
+* This <autoML>-job.json file is then loaded and the training run is started based on the config.
+* After finishing the training the trained model is saved and the output files to run the model are generated from the jinja 2 templates.
+* Finally the adapter sends a gRPC message back to the controller indicating finished training.
+
+For this two scripts are the most significant, these are also the scripts differing the most between the different adapters.
+
+`Adapter_<autoML>.py` This file implements the gRPC calls. While the generated gRPC code is contained whithin the Adapter_pb2.. files this file handles what to do when such an request arrives.
+
+`AutoMLs/StructuredDateAutoML.py` Contains the actual implementation of the AutoML solution. This script is structurally identical between adapters (concerning functions) but the code within the functions is very specific to each AutoML.
 
 ## App Data
+This folder represents the point of exchange between the adapter and the controller. The datasets used by the Adapter run are saved here (in the /datasets subfolder) as well as the output files of the adapter (within the /output/<AutoML> subfolders). This is done so that these (potentially large) files don't have to be transferred in a gRPC request.
+For the adapters this folder contains two more subfolders: the /templates folder containing the jinja2 templates to generate an executable test file for a trained AutoML solution as well as the /jobs folder containing the run configuration of a job in json format.
+
+In practice this folder is mounted as a volume for shared use between the controller and the adapters.
+
 ## Prediction 
+After finishing training each AutoML adapter saves the trained model to the app-data/output folder. But since every AutoML solution produces different models requiring different libraries and commands to execute these models can not be used in a general execution script.
+
+Therefore each autoML adapter generates an executable python script which loads and does a prediction with the trained model and the trained dataset. This is done with jinja2 templates which are stored within the app-data/templates folder and are assembled by the `TemplateGenerator.py` script in the /Utils folder in the AutoML adapter.
+
+The `TemplateGenerator.py` script assembles a .py file which loads the exported model and the dataset, preprocesses the data where necessary, predicts on the test data of the dataset and saves said predictions to a prediction.csv file.
+Additionally a `requirements.txt` file containing necessary libraries for execution of the prediction script is generated.
 
 # Data Layer
 ## Data Model
