@@ -265,10 +265,17 @@ The RdfManager is used to interact with the ML Ontology. It Implements the queri
 Implements the Session of an AutoMl run. Including the configuration and results of all run AutoMls. Right now this Object only resides in memory. In the future we want to persist this into our database.
 
 ## app-data
+This folder represents the point of exchange between the controller and the adapters. The datasets used by the AutoML run are saved here (in the /datasets subfolder) as well as the output files of the AutoML adapters (within the /output/<AutoML> subfolders). This is done so that these (potentially large) files don't have to be transferred in a gRPC request.
+For the adapters this folder contains two more subfolders: the /templates folder containing the jinja2 templates to generate an executable test file for a trained AutoML solution as well as the /jobs folder containing the run configuration of a job in json format.
+
+In practice this folder is mounted as a volume for shared use between the controller and the adapters.
 
 # AutoML Adapters
+The adapters contain the implementations of the used AutoML solutions. They provide an interface for the gRPC requests sent by the controller in order to start their AutoML solution with the provided configuration. 
 
 ## Overview
+
+
 ## App Data
 ## Prediction 
 
