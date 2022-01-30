@@ -115,9 +115,9 @@ We use Dto (Data Transfer Objects) for any object moved between frontend and bac
 
 ## GRPC
 ### What is gRPC?
-[GRPC](https://en.wikipedia.org/wiki/GRPC) ist a protocol for remotely callinf functions in distributed computer systems over HTTP and protocol buffers. 
+[GRPC](https://en.wikipedia.org/wiki/GRPC) is a protocol for remotely calling functions in distributed computer systems over HTTP and protocol buffers. 
 MetaAutoML uses gRPC for the communication between its components (Docker containers) so e.g. the frontend, the controller and the adapters.
-Which functions can be called aswell as their parameters is specified in a interface description language. These scripts can be found in the controllers and adapters and are named like
+Which functions can be called as well as their parameters is specified in a interface description language. These scripts can be found in the controllers and adapters and are named like
 
 `<Controller/Adapter>_pb2.py` and `<Controller/Adapter>_pb2_grpc.py.`
 
