@@ -82,6 +82,8 @@ The Application focuses on following functionalities:
 - Editing and configuring training models for uploaded datasets
 - Comparing results between models and downloading model pipelines
 
+Visual studio is highly recommend for developing (especially for local debugging).
+
 ## Pages
 [[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/sitemap.png|Sitemap for Frontend]]
 
