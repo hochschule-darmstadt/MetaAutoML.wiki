@@ -40,13 +40,36 @@ NOTE: option 2 might actually be the much better option. But Alexander Zender ha
 
 # Containerization
 
-# Containerization
-
-In the MetaAutoML project all components (Frontend, Controller, Adapters) shall eventually run in separate docker containers. The docker containers can then be deployed to a kubernetes cluster. This allows us to have an unlimited amount of adapters running if there is a cluster with the necessary power available. However for local tests we also use docker-compose, which will start the system just like it would be started in the kubernetes cluster, but locally. Having this setup we want to be able to test the application locally and verifying it works correctly. The advantage over a local setup is that if the system is running correctly in docker-compose, it will also run correctly in kubernetes (the target platform). However, if it runs correctly in a local installation without docker, we have no guarantee that is will also work in the kubernetes cluster, because the outcome is then dependent on e.g. the OS and configuration on the developers machine. The downside of using the docker-compose setup is, however, that debugging is quite tedious. Therefore some developers prefer having a local setup for what they are working on, which can be debugged more easily and then before opening the PR use the docker-compose setup to verify everything works as expected.  
+In the MetaAutoML project all components (Frontend, Controller, Adapters) shall eventually run in separate docker containers. The docker containers can then be deployed to a kubernetes cluster. This allows us to have an unlimited amount of adapters running if there is a cluster with the necessary power available. However, for local tests we also use docker-compose, which will start the system just like it would be started in the kubernetes cluster, but locally. Having this setup we want to be able to test the application locally and verifying it works correctly. The advantage over a local setup is that if the system is running correctly in docker-compose, it will also run correctly in kubernetes (the target platform). However, if it runs correctly in a local installation without docker, we have no guarantee that is will also work in the kubernetes cluster, because the outcome is then dependent on e.g. the OS and configuration on the developers machine. The downside of using the docker-compose setup is, however, that debugging is quite tedious. Therefore some developers prefer having a local setup for what they are working on, which can be debugged more easily and then before opening the PR use the docker-compose setup to verify everything works as expected.  
 
 In the following we will give some more detailed information of how and where the containerization setup is defined.
 
-TODO: jonas will do this
+Firstly, every component has a Dockerfile defining how the containers shall be built. You can find these in the root directories of the respective modules. An exception is the Frontend Dockerfile, which is located at `MetaAutoML-Frontend/src/Utils` .  
+
+## docker-compose setup
+
+The docker-compose setup is defined in the following files located in the root of the meta-repository:
+* `docker-compose.yml`
+* `docker-compose-frontend.yml`
+* `docker-compose-dummy.yml`
+
+`docker-compose.yml` is the base docker-compose file, which is used in all different docker setups. It defines how to start the controller, the adapters and how to create the volumes. The most interesting part here are the port mappings and the environment variables. The controller is the only container that needs a port mapping to the host machine. This is because it needs to communicate with the frontend, if the developer decides to start the frontend with a local C# installation. The controller and the adapters communicate via the automatically created docker-compose internal network with each other and therefore need not connection to the host machine. Each container gets assigned a hostname by setting the attribute `container_name` . The DNS server of docker-compose will take care of the resolution of these names to the IP-addresses of the containers inside the local network. For the controller we have to specify all those hostnames and the ports that the adapters listen on.  
+Next let us take a look at the volumes.  
+Each adapter gets a separate `output-*` volume. Furthermore, there is one volume created which is names `output` . And finally there is one volume `datasets` .  
+If we take a look at the volume mappings of the individual containers we can see that all `output-*` volumes are mapped inside of the `output` directory of the controller. But the adapters themselves have their respective `output-*` volume mapped into a directory called `output` . This means every adapter only sees one output directory. But the controller has access to all of those directories. Finally, each controller and the adapters have access to the `datasets` volume. This way they can transfer the datasets for training.
+
+## kubernetes setup
+
+The kubernetes setup is defined by the following files located in the root directories of each module:
+* `*-deployment.yaml`
+* `*-service.yaml`
+
+The setup in kubernetes is essentially equivalent to the one with docker-compose. However, there are two main differences compared to the docker-compose setup:
+
+Firstly, the file transfer, which is achieved using volumes when using docker-compose is achieved using an NFS-server when using kubernetes. But the nice thing is, that this is only a thing defined in the setup. The modules themselves do not know about this difference, because the directories are mapped to the same locations in both cases. The mapped directories are defined in the `*-deployment.yml` files of the respective modules.  
+
+Secondly, the environment variables `<SERVICE_NAME>_SERVICE_HOST` and `<SERVICE_NAME>_SERVICE_PORT` which have been defined in the `docker-compose.yml` file manually are set by kubernetes dynamically without any possibility for configuration. In explanation, in the `*-service.yml` files the pods are given a name. That name is used by kubernetes as the hostname of the pod. Kubernetes will then set environment variables called `<SERVICE_NAME>_SERVICE_HOST` and `<SERVICE_NAME>_SERVICE_PORT` on a newly created service for all so far running services. This means that we cannot set the names arbitrarily. It also means that all adapters have to be deployed to the cluster before the controller, so that the environment variables corresponding to each adapter already exist at the creation time of the controller and then are set on the controller correctly.
+
 
 # Frontend
 
