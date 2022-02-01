@@ -340,7 +340,7 @@ For this two scripts are the most significant, these are also the scripts differ
 
 `AutoMLs/StructuredDateAutoML.py` Contains the actual implementation of the AutoML solution. This script is structurally identical between adapters (concerning functions) but the code within the functions is very specific to each AutoML.
 
-## App Data
+## app-data
 This folder represents the point of exchange between the adapter and the controller. The datasets used by the Adapter run are saved here (in the /datasets subfolder) as well as the output files of the adapter (within the /output/ subfolders). This is done so that these (potentially large) files don't have to be transferred in a gRPC request. For the adapters this folder contains two more subfolders: the /templates folder containing the jinja2 templates to generate an executable test file for a trained AutoML solution as well as the /jobs folder containing the run configuration of a job in json format.
 
 In practice this folder is mounted as a volume for shared use between the controller and the adapters.
