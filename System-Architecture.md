@@ -142,13 +142,6 @@ A page where legal texts are shown. [e-recht24](https://www.e-recht24.de/) was u
 ### Privacy
 A page where information about the privacy policy is being shown. [e-recht24](https://www.e-recht24.de/) was used to create the page.
 
-## Components
-
-### DisplayTabularDataset
-
-### TaskConfiguration 
-
-(maybe some of these: DTOs, Managers, Controllers, ApiClient)
 ## Handling data from backend.
 For communication between frontend and backend, we use gRPC. Here are some important information about that and how to work with it.
 ### DTOs
