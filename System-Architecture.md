@@ -330,6 +330,6 @@ The adapters contain the implementations of the used AutoML solutions. They prov
 
 # Data Layer
 ## Data Model
-        -> aus Wireframes Dokument 
+        [[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/datamodel.png|Data model]]
 ## ML Ontology
 [[https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/docs/images/OMA-ML-publication-fig4.png|Fig. 4 in OMA-ML Paper]]
