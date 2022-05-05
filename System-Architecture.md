@@ -12,31 +12,8 @@ As a supplementary resource you can also read [this publication](https://books.g
 
 # Repository Structure
 
-IMPORTANT: The current structure is considered one of the main downsides of the project and shall therefore be refactored as soon as possible.
-
-## Current Repository Structure
-
-As of right now the Project consists of a repository for the frontend, a repository for the controller, the diverse repository and a separate repository for each adapter. Furthermore, this meta-repository exists, which references all these sub-repositories.  
-As the code for the adapters is identical for each adapter for the most part, there is an extremely large amount of code duplication along the adapter repositories. As long as this code duplication remains, any changes to one of the duplicated adapter files must be done in each and every of the repositories multiplying the workload by 7 (as there are 7 adapters so far). Furthermore the Diverse repository contains files that are central to the project and therefore should rather be located in the meta-repository itself. Examples for those files are the .proto files for the gRPC interface.
-
-## Desired Repository Structure
-
-### Option 1:
-- Merge the Meta Repository and the Diverse Repository, delete all deprecated trash that is currently located in the Diverse repository.
-- Merge all adapter repositories into one adapter repositories. All adapters should then be able to share the same code. Then there should be a folder for each adapter in this repository containing the adapter-specific code. Adapter specific files are: StructuredDataAutoML.py, Adapter***.py, kubernetes-deployment.yml, kubernetes-service.yml, requirements.txt, Dockerfile.
-- One repository for the Frontend
-- One repository for the Controller.
-
-### Option 2:
-This has the following further advantages:
-- All PRs are in one repository, which is much more intuitive and clear.
-- No updating of the references in the meta repo is needed, which saves time.
-- One issue might influence e.g. the controller and the adapters. If we have one repository, only one PR must created and approved, which is much clearer than having PRs in multiple repositories.
-- All repositories have the same push and merge rules
-- We can prevent developers from having checked out incompatible versions of repositories e.g. frontend with a newer version than controller, which would not work. We actually had this issue many times during development already.
-- All developers only need access to one repository. We had the issue that some developers only had access to some repositories. Then it took days to request the required rights and slowed down our productivity.
-
-NOTE: option 2 might actually be the much better option. But Alexander Zender had some concerns regarding this. Therefore the team refactoring the repository structure should first talk to Alexander Zender if this is possible and prefer Option 2.
+All software (frontend, controller, adapters) are located in one repository.
+TODO: describe structure.
 
 # Containerization
 
