@@ -300,7 +300,6 @@ In practice this folder is mounted as a volume for shared use between the contro
 The adapters contain the implementations of the used AutoML solutions. They provide an interface for the gRPC requests sent by the controller in order to start their AutoML solution with the provided configuration.
 
 ## Overview
-Currently each adapter is integrated as a git submodule and is saved as a standalone git repository. This is not optimal and should be refactored in the future as it makes issue tracking harder and it means that each adapter consists mostly of duplicate code. Ideally a future structure would collect all code shared by all adapters and only have individual code where necessary.
 
 The current structure is as follows: The adapter is contained in a Docker container exposing a specific port unique to this autoML. Which port each adapter uses is specified within its Dockerfile and should not be changed (as the controller has to know the port and cannot search for it).
 
