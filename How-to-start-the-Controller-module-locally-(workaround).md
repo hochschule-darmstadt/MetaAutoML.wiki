@@ -10,12 +10,19 @@
 8. Click on the plus button. Then, select the `MetaAutoML/controller/interfaces` directory
 9. Repeat the previous step for other module directories: 
 	`MetaAutoML/controller/managers`
+
 	`MetaAutoML/controller/managers/adaptermanagers`
+
 	`MetaAutoML/controller/sessions`
+
 	`MetaAutoML/controller/utils`
+
 	`MetaAutoML/adapters/GRPC/Adapter`
+
 	`MetaAutoML/adapters/GRPC/Controller`
+
 	`MetaAutoML/adapters/Utils/AutoMLs`
+
 	`MetaAutoML/adapters/Utils/Utils`
 10. Click the OK button to confirm the changes (see Screenshot-1 below).
 11. Open the Run Configurations, select the Controller config (see Screenshot-2 below), and add the following string to Environment Variables:
