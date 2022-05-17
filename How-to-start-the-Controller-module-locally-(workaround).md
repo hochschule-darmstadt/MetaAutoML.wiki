@@ -9,6 +9,7 @@
 7. A new "Interpreter Paths" window will be opened
 8. Click on the plus button. Then, select the `MetaAutoML/controller/interfaces` directory
 9. Repeat the previous step for other module directories: 
+
 	`MetaAutoML/controller/managers`
 
 	`MetaAutoML/controller/managers/adaptermanagers`
