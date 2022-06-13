@@ -39,7 +39,7 @@ In this project we want to follow the [PEP 8 -- Style Guide for Python Code](htt
 # Setup Visual Studio Code with Pylance
 Per default Visual Studio and Pylance will not be able to find local dependencies from the project. To fix this a bit of help is needed in setting the PYTHONPATH variable. It is recommended to use a virtual environment for all components of the project each, e.g. a single adapter. To set the PYTHONPATH for the environment, it is recommended to add the necessary setup to the activation script of the virtual environment.
 With linux environment this can be done like this:
-`$ printf "\nexport PYTHONPATH=\"\`readlink -f ../GRPC/Adapter/`:`readlink -f ../Utils/Utils`:`readlink -f ../Utils/AutoMLs`\"" >> .venv/bin/activate`
+`$ printf "\nexport PYTHONPATH=\"`readlink -f ../GRPC/Adapter/`:`readlink -f ../Utils/Utils`:`readlink -f ../Utils/AutoMLs`\"" >> .venv/bin/activate`
 (In this example the virtual environment is located in a ".venv" folder)
 
 Sadly this is not enough so that Pylance can resolve the import of local dependencies. For this to work it is necessary to add a ".env" file containing this PYTHONPATH variable. This can be done with this command:
