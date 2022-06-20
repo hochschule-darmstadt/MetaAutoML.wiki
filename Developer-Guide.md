@@ -21,7 +21,7 @@ We recommend the desktop versions, but the CLI only version may also be used:
 
 - Docker Desktop. Download link: https://www.docker.com/products/docker-desktop/
 - Github Desktop. Download link: https://desktop.github.com/
-
+- Python, recommended 3.9: Download link: https://www.python.org/downloads/
 If you need to use the manually installed database, the connection string located here: frontend/src/Server/BlazorBoilerplate.Server/appsettings.json
 must be changed from:
 - (localdb)\\MSSQLLocalDB -> localhost\SQLEXPRESS
