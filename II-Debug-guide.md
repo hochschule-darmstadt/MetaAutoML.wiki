@@ -23,15 +23,15 @@ Password: **user123**
 
 Info: when reaching the main page after login in, you might be greeted by a massive error message. This message lets you know that the controller can not be reached. You need to start the controller project and reload the page.
 
-## Backend
+# Backend
 
 Each component within the Backend can be opened up individually using Visual Studio Code and the "open folder" option.
 
-### Controller
+## Controller
 
 Open Visual Studio Code and open the folder "controller". 
 
-#### Set up virtual environment
+### Set up virtual environment
 
 Next open a new Terminal, Menu Terminal->New Terminal.
 This will open a new Terminal at the bottom of VS Code. Check the path of the promt that you are within the controller folder:
@@ -64,9 +64,15 @@ Now the all required packages can be installed, by executing the command: pip in
 This process might take a while. 
 In case you receive an error message with "check the permissions", reopen VS Code with Administrator privilidge and reexecute the dependicies installation.
 
-#### Debug
+### Debug
 
 Switching to the Debug menu in VS Code, the controller can be debugged:
 ![image](https://user-images.githubusercontent.com/79153884/174575452-1aaf2a16-2b32-4139-af19-a7f5508690c6.png)
 
 Info: Every backend component has a preconfigured debug profile for VS Code. When opening the debug menu in VS Code, the component name should be recognized automatically.
+
+## Adapter
+
+### Set up virtual environment
+
+Follow the instruction for setting up a virtual environment above [HERE](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/II-Debug-guide#set-up-virtual-environment)
