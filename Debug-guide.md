@@ -6,7 +6,7 @@ You should have installed all required tools before beginning this guide, the in
 # Frontend
 
 No further steps are required, you can start debugging the frontend Project. 
-Open Visual Studio and select the [BlazorBoilerplate.sln](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/frontend/src/BlazorBoilerplate.sln) file as project.
+Open Visual Studio and select the [BlazorBoilerplate.sln](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/frontend/src/BlazorBoilerplate.sln) file as "open as project" source.
 Select the BlazorBoilerplate.Server project in the top bar next to the debug buttons:
 
 ![image](https://user-images.githubusercontent.com/79153884/174568992-79c8228e-5af8-400f-8d09-8998a93231e9.png)
@@ -25,5 +25,32 @@ Info: when reaching the main page after login in, you might be greeted by a mass
 
 ## Backend
 
+Each component within the Backend can be opened up individually using Visual Studio Code and the "open folder" option.
+
 ### Controller
+
+Open Visual Studio Code and open the folder "controller". Next open a new Terminal, Menu Terminal->New Terminal.
+This will open a new Terminal at the bottom of VS Code. Check the path of the promt that you are within the controller folder:
+![image](https://user-images.githubusercontent.com/79153884/174572049-a2c5db05-61fc-4be4-a8d4-adc09d18b68f.png)
+
+And execute the command: **python -m venv .venv**
+This will create a new virtual environment within the controller folder, which will be used to install dependencies ande debug the controller.
+Now you should be able to see a new folder: .venv:
+
+![image](https://user-images.githubusercontent.com/79153884/174572427-6e778965-1b26-4f8a-8712-9e0f8c47e4b7.png)
+
+VS Code will display a popup if you want to use the newly created venv for debugging. Simply press yes.
+Now we are located within said venv, which we can check looking at the bottom right of VS Code:
+![image](https://user-images.githubusercontent.com/79153884/174572811-3b038add-a0b9-4850-a59c-e6d5f267c2e9.png)
+
+In case nothing with Python is displayed, manually select any Python file first within VS Code.
+In case it you only see your current Python version without any venv like is the screenshot, press that number and VS Code will promt you to choose between all available environments:
+
+![image](https://user-images.githubusercontent.com/79153884/174573239-9579e430-8932-4774-bba2-24d80075e70f.png)
+
+Now select the one with the venv path.
+
+
+
+
 
