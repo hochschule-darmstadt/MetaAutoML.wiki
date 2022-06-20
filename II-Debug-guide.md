@@ -61,7 +61,8 @@ Finally open up a **new** Terminal. The new Terminal will use the newly created 
 
 Now the all required packages can be installed, by executing the command: pip install -r .\requirements.txt
 
-This process might take a while.
+This process might take a while. 
+In case you receive an error message with "check the permissions", reopen VS Code with Administrator privilidge and reexecute the dependicies installation.
 
 #### Debug
 
