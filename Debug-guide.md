@@ -57,7 +57,9 @@ Now select the one with the venv path.
 
 Finally open up a **new** Terminal. The new Terminal will use the newly created venv. If a terminal is located witin the venv, it will display the name of the venv as a prefix before the prompt:
 
-![image](https://user-images.githubusercontent.com/79153884/174574467-5c0ca55c-5e42-407d-bd57-d0349f8936c2.png)
+![image](https://user-images.githubusercontent.com/79153884/174574767-4019d0be-bc9c-44c6-b4f0-e4cbc93b8a4d.png)
 
+Now the all required packages can be installed, by executing the command: pip install -r .\requirements.txt
 
+This process might take a while.
 
