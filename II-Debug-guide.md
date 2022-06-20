@@ -97,3 +97,10 @@ Switching to the Debug menu in VS Code, the adapter can be debugged:
 ![image](https://user-images.githubusercontent.com/79153884/174577866-87ae665d-5f12-4fec-89d5-9ef81fb589db.png)
 
 Info: Every backend component has a preconfigured debug profile for VS Code. When opening the debug menu in VS Code, the component name should be recognized automatically.
+
+# Multiple debugging
+
+Debugging the entire OMA-ML project can be accomplished by executing the Frontend within Visual Studio, and every Backend component with a seperate instance of Visual Studio Code opened in their respective folder.
+It is important to note that debugging all AutoML Adapter at the same time might require a lot of ressources therefor only recommend with strong multicore systems.
+
+If that is not possible, it is also viable to only execute one AutoML solution. The frontend will display every AutoML Adapter as failed in such a case, but the running AutoML will not be influenced by that.
