@@ -27,6 +27,25 @@ This is meant to be a guide on how to participate to this project in terms of gi
 # Coding Guidelines
 In this project we want to follow the [PEP 8 -- Style Guide for Python Code](https://www.python.org/dev/peps/pep-0008/)
 
+# Required Tools
+
+## IDE
+
+Frontend development:
+- Visual studio 2019 or 2022 Community. Download link: https://visualstudio.microsoft.com/de/downloads/
+When installing Visual Studio, the following "workload" packages need to be installed:
+- ASP.NET and Web development
+- Dektop development with C++ (installs C++ compiler for AutoCVE) only required to debug AutoCVE locally
+- Change tabs to Individual components and install package .NET 5.0 Runtime
+
+Within the ASP.NET and web development package the localDB will be installed that the frontend requires.
+In case it does not install using Windows 11 and specific SSD types, manually install Microsoft SQL Server 2019 Express on another Hard drive. Download link: https://www.microsoft.com/de-de/download/details.aspx?id=101064
+
+If you need to use the manually installed database, the connection string located here: frontend/src/Server/BlazorBoilerplate.Server/appsettings.json
+must be changed from:
+- (localdb)\\MSSQLLocalDB -> localhost\SQLEXPRESS
+In such cases be aware not to submit the appsettings.json when making commits.
+
 # Setup Visual Studio Code with Pylance
 Per default Visual Studio and Pylance will not be able to find local dependencies from the project. To fix this a bit of help is needed in setting the PYTHONPATH variable. It is recommended to use a virtual environment for all components of the project each, e.g. a single adapter. To set the PYTHONPATH for the environment, it is recommended to add the necessary setup to the activation script of the virtual environment.
 With linux environment this can be done like this:
