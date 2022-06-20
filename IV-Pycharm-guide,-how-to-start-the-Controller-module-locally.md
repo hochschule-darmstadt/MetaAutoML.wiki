@@ -1,3 +1,6 @@
+If you do not want to use Visual Studio Code, you need to manually set up PyCharm and every PATH.
+Here is an example using the controller part.
+
 ### How to start the Controller module locally: short instructions
 
 1. Create a new virtual environment in MetaAutoML directory and activate it. Check out this tutorial: [Configure a virtual environment in PyCharm﻿](https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html)
