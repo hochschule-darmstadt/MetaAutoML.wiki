@@ -55,6 +55,9 @@ In case, you only see your current Python version without any venv like is the s
 Now select the one with the venv path.
 
 
+Finally open up a **new** Terminal. The new Terminal will use the newly created venv. If a terminal is located witin the venv, it will display the name of the venv as a prefix before the prompt:
+
+![image](https://user-images.githubusercontent.com/79153884/174574467-5c0ca55c-5e42-407d-bd57-d0349f8936c2.png)
 
 
 
