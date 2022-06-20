@@ -31,7 +31,7 @@ In this project we want to follow the [PEP 8 -- Style Guide for Python Code](htt
 
 ## IDE
 
-Frontend development:
+### Frontend development:
 - Visual studio 2019 or 2022 Community. Download link: https://visualstudio.microsoft.com/de/downloads/
 When installing Visual Studio, the following "workload" packages need to be installed:
 - ASP.NET and Web development
