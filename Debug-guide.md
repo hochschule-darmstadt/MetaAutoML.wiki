@@ -17,6 +17,7 @@ After a while a browser with the page will open automatically:
 ![image](https://user-images.githubusercontent.com/79153884/174569308-c1aee8a0-ed2a-4441-ba2f-dfed3b918ce5.png)
 
 You can login using the default user:
-Name: user
-Password: user123
+Name: **user**
+Password: **user123**
 
+Info: when reaching the main page after login in, you might be greeted by a massive error message. This message lets you know that the controller can not be reached. You need to start the controller project and reload the page.
