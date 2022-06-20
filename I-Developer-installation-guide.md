@@ -32,7 +32,7 @@ In such cases be aware not to submit the appsettings.json when making commits.
 ### Backend development
 - Visual Studio Code. Download link: https://code.visualstudio.com/Download
 - Recommended extensions: Python, Pylance, Docker
-
+- MongoDB Community edition. Installation link: https://www.mongodb.com/try/download/community?tck=docs_server
 
 # Git Workflow
 ## Clone
