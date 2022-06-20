@@ -44,7 +44,7 @@ Now we are located within said venv, which we can check looking at the bottom ri
 ![image](https://user-images.githubusercontent.com/79153884/174572811-3b038add-a0b9-4850-a59c-e6d5f267c2e9.png)
 
 In case nothing with Python is displayed, manually select any Python file first within VS Code.
-In case it you only see your current Python version without any venv like is the screenshot, press that number and VS Code will promt you to choose between all available environments:
+In case, you only see your current Python version without any venv like is the screenshot, press that number and VS Code will promt you to choose between all available environments:
 
 ![image](https://user-images.githubusercontent.com/79153884/174573239-9579e430-8932-4774-bba2-24d80075e70f.png)
 
