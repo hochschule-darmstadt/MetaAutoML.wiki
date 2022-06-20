@@ -23,6 +23,13 @@ Password: **user123**
 
 Info: when reaching the main page after login in, you might be greeted by a massive error message. This message lets you know that the controller can not be reached. You need to start the controller project and reload the page.
 
+#### Entity generator
+
+When the Data model from the Frontend has been changed, the BlazorBoilerplate.EntityGenerator needs to be executed once using the debug menu.
+![image](https://user-images.githubusercontent.com/79153884/174582469-e7b680b0-7c91-43a8-bab0-ea74b4ddbf26.png)
+
+If this is not performed the project will produces errors during runtime when a changed component is used.
+
 # Backend
 
 Each component within the Backend can be opened up individually using Visual Studio Code and the "open folder" option.
