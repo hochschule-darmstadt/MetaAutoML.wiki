@@ -86,6 +86,7 @@ But instead of the controller folder, check that the terminal is within the resp
 
 Before any Adapter can be locally debugged a temporary change needs to be made.
 Within the AutoML Folder, open the file **config/config.json**. 
+Example location within AutoCVE: https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/adapters/AutoCVE/config/config.json
 
 Here the IP address needs to be set to local host for debug purposes, change the entry **"grpc-server-address"** from **"0.0.0.0"** to **"127.0.0.1"**.
 
