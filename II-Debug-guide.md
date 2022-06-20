@@ -73,6 +73,26 @@ Info: Every backend component has a preconfigured debug profile for VS Code. Whe
 
 ## Adapter
 
+Open Visual Studio Code and open the AutoML folder for the specific AutoML you want to debug. The specific implementation of each AutoML Adapter can be found within the folder "adapter". 
+
+Example: If you want to set up the AutoCVE Adapter open the folder: "/adapters/AutoCVE"
+
 ### Set up virtual environment
 
-Follow the instruction for setting up a virtual environment above [HERE](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/II-Debug-guide#set-up-virtual-environment)
+Follow the instruction for setting up a virtual environment above [HERE](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/II-Debug-guide#set-up-virtual-environment).
+But instead of the controller folder, check that the terminal is within the respective AutoML adapter folder.
+
+### Debug
+
+Before any Adapter can be locally debugged a temporary change needs to be made.
+Within the AutoML Folder, open the file **config/config.json**. 
+
+Here the IP address needs to be set to local host for debug purposes, change the entry **"grpc-server-address"** from **"0.0.0.0"** to **"127.0.0.1"**.
+
+Info do not submit the **127.0.0.1** address, always submit the **0.0.0.0**.
+The address 0.0.0.0 is required by docker but won´t work for local debugging.
+
+Switching to the Debug menu in VS Code, the controller can be debugged:
+![image](https://user-images.githubusercontent.com/79153884/174575452-1aaf2a16-2b32-4139-af19-a7f5508690c6.png)
+
+Info: Every backend component has a preconfigured debug profile for VS Code. When opening the debug menu in VS Code, the component name should be recognized automatically.
