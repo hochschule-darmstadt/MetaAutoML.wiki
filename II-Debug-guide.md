@@ -63,3 +63,9 @@ Now the all required packages can be installed, by executing the command: pip in
 
 This process might take a while.
 
+#### Debug
+
+Switching to the Debug menu in VS Code, the controller can be debugged:
+![image](https://user-images.githubusercontent.com/79153884/174575452-1aaf2a16-2b32-4139-af19-a7f5508690c6.png)
+
+Info: Every backend component has a preconfigured debug profile for VS Code. When opening the debug menu in VS Code, the component name should be recognized automatically.
