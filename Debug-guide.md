@@ -7,6 +7,7 @@ You should have installed all required tools before beginning this guide, the in
 
 No further steps are required, you can start debugging the frontend Project. 
 Select the BlazorBoilerplate.Server project in the top bar next to the debug buttons:
+
 ![image](https://user-images.githubusercontent.com/79153884/174568992-79c8228e-5af8-400f-8d09-8998a93231e9.png)
 
 Info: if this is the first time starting the application, it might take a while before the web page is displayed. Blazor is setting up the database.
