@@ -29,7 +29,11 @@ Each component within the Backend can be opened up individually using Visual Stu
 
 ### Controller
 
-Open Visual Studio Code and open the folder "controller". Next open a new Terminal, Menu Terminal->New Terminal.
+Open Visual Studio Code and open the folder "controller". 
+
+#### Set up virtual environment
+
+Next open a new Terminal, Menu Terminal->New Terminal.
 This will open a new Terminal at the bottom of VS Code. Check the path of the promt that you are within the controller folder:
 ![image](https://user-images.githubusercontent.com/79153884/174572049-a2c5db05-61fc-4be4-a8d4-adc09d18b68f.png)
 
