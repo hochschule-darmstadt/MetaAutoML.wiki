@@ -16,6 +16,11 @@ When installing Visual Studio, the following "workload" packages needs to be ins
 Within the ASP.NET and web development package, the localDB (MS SQL Database) will be installed that the frontend requires.
 In case the MS SQL Database does not install correctly using Windows 11 in combination with specific SSD types, manually install Microsoft SQL Server 2019 Express on another Hard drive. Download link: https://www.microsoft.com/de-de/download/details.aspx?id=101064
 
+If you need to use the manually installed database, the connection string located here: frontend/src/Server/BlazorBoilerplate.Server/appsettings.json
+must be changed from:
+- (localdb)\\MSSQLLocalDB -> localhost\SQLEXPRESS
+In such cases be aware not to submit the appsettings.json when making commits.
+
 ## Misc
 We recommend the desktop versions, but the CLI-only version may also be used:
 
@@ -23,11 +28,6 @@ We recommend the desktop versions, but the CLI-only version may also be used:
 - Github Desktop. Download link: https://desktop.github.com/
 - Python, recommended version 3.9: Download link: https://www.python.org/downloads/
 
-
-If you need to use the manually installed database, the connection string located here: frontend/src/Server/BlazorBoilerplate.Server/appsettings.json
-must be changed from:
-- (localdb)\\MSSQLLocalDB -> localhost\SQLEXPRESS
-In such cases be aware not to submit the appsettings.json when making commits.
 
 ### Backend development
 - Visual Studio Code. Download link: https://code.visualstudio.com/Download
