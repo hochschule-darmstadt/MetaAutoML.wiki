@@ -1,7 +1,7 @@
 # Introduction
 
-This is a step by step guide how to set up and run the whole MetaAutoML project on Windows.  
-For Linux things should be essentially the same but you only have to install docker, make and docker-compose.  
+This is a step-by-step guide on how to set up and run the whole MetaAutoML project on Windows using Docker.  
+For Linux, things should be essentially the same but you only have to install docker, make and docker-compose.  
 Note that running all Containers simultaneously in docker-compose takes a lot of RAM (up to 32GB!). You can still do this if you have less RAM because your OS will swap some memory to disk, but that obviously costs performance. If you run this inside a VM with limited RAM and disc space you may run into issues. Another option for developers is to comment out non-needed containers in the docker-compose.yml file to reduce RAM and CPU usage.
 
 # Quick Start Guide
@@ -26,19 +26,6 @@ Clone the [MetaAutoML](https://github.com/hochschule-darmstadt/MetaAutoML) repos
 
 `git clone git@github.com:hochschule-darmstadt/MetaAutoML.git`
 
-Clone its submodules recursively:
-
-`git submodule update --init --recursive`
-
-The submodules are now initialized to a specific commit that the MetaAutoML meta repository points to. This MIGHT NOT BE THE LATEST COMMIT of the submodules. If you like to pull the latest commit of submodules you must first check out an already existing branch in the submodule, because it will initially be in detached state.
-To start check out the main branch:
-
-`git checkout main`
-
-Then you need to pull the latest changes of that branch:
-
-`git pull origin main`
-
 **Hint:** On Windows there are occasionally problems using git@github.com as it is a ssh connection and, if not set up properly, will produce errors.
 If these errors occur you can exchange `git@github.com:` in the URL with `https://github.com/` for example: 
 
@@ -47,8 +34,6 @@ If these errors occur you can exchange `git@github.com:` in the URL with `https:
 becomes 
 
 `git clone https://github.com/hochschule-darmstadt/MetaAutoML.git`.
-
-This can be done on the git clone call as well as for the submodules. The submodule URL's are stored in the [.gitmodules](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/.gitmodules) file.
 
 ## 3. Run the project
 After the project is successfully cloned it can be run via Makefile or by running the docker-compose files.
@@ -74,12 +59,18 @@ Therefore, in order to run this project without make run
 
 `docker-compose -f docker-compose.yml -f docker-compose-frontend.yml up` 
 
+The frontend is reachable through the browser on 
+
+[http://host.docker.internal:53415/](http://host.docker.internal:53415/) 
+
+username: **user**, password: **user123**
+
 for quickly starting the front- and backend.
-Alternatively you can look into the makefile for the executed commands in order to replicate them.
+Alternatively, you can look into the makefile for the executed commands in order to replicate them.
 
 ### Frontend dummy
 For quick and easy testing there is a frontend dummy.
-This is a python script from which grpc commands can be sent to the backend to quickly run configurations. This dummy is located [here](https://github.com/hochschule-darmstadt/MetaAutoML-Diverse/tree/5c34679a1167ec979ac1c5230886059108d3849a/Helper/frontend_dummy) within the \util\MetaAutoML-Diverse\Helper\frontend_dummy\ folder. This dummy can be run either within a docker container or locally.
+This is a python script from which GRPC commands can be sent to the backend to quickly run configurations. This dummy is located [here](https://github.com/hochschule-darmstadt/MetaAutoML-Diverse/tree/5c34679a1167ec979ac1c5230886059108d3849a/Helper/frontend_dummy) within the \util\MetaAutoML-Diverse\Helper\frontend_dummy\ folder. This dummy can be run either within a docker container or locally.
 
 **Within a docker container**: 
 
@@ -102,4 +93,4 @@ This is a python script from which grpc commands can be sent to the backend to q
 
     This will start a classification task with all AutoML adapters on the titanic dataset.
 
-Alternatively you can run the dummy.py file with the `help` argument to show additional commands.
+Alternatively, you can run the dummy.py file with the `help` argument to show additional commands.
