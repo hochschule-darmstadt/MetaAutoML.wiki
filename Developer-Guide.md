@@ -32,7 +32,7 @@ In this project we want to follow the [PEP 8 -- Style Guide for Python Code](htt
 ## IDE
 
 ### Frontend development:
-- Visual studio 2019 or 2022 Community. Download link: https://visualstudio.microsoft.com/de/downloads/
+- Visual Studio 2019 or 2022 Community. Download link: https://visualstudio.microsoft.com/de/downloads/
 When installing Visual Studio, the following "workload" packages need to be installed:
 - ASP.NET and Web development
 - Dektop development with C++ (installs C++ compiler for AutoCVE) only required to debug AutoCVE locally
@@ -45,6 +45,10 @@ If you need to use the manually installed database, the connection string locate
 must be changed from:
 - (localdb)\\MSSQLLocalDB -> localhost\SQLEXPRESS
 In such cases be aware not to submit the appsettings.json when making commits.
+
+### Backend development
+- Visual Studio Code. Download link: https://code.visualstudio.com/Download
+- Recommended extensions: Python, Pylance, Docker
 
 # Setup Visual Studio Code with Pylance
 Per default Visual Studio and Pylance will not be able to find local dependencies from the project. To fix this a bit of help is needed in setting the PYTHONPATH variable. It is recommended to use a virtual environment for all components of the project each, e.g. a single adapter. To set the PYTHONPATH for the environment, it is recommended to add the necessary setup to the activation script of the virtual environment.
