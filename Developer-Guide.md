@@ -4,16 +4,7 @@ This is meant to be a guide on how to participate to this project in terms of gi
 
 # Git Workflow
 ## Clone
-### Recursive Clone
-- git clone --recurse-submodules -j8 git@github.com:hochschule-darmstadt/MetaAutoML.git
-### Init Submodules after "normal" clone
-- cd {MetaAutoML-Path}
-- git submodule init
-- git submodule update --init --recursive
-
-## Pull submodules
-- git pull --recurse-submodules
-
+- git clone git@github.com:hochschule-darmstadt/MetaAutoML.git
 
 # How To Integrate
 - working with issues
