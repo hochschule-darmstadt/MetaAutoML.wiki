@@ -39,7 +39,7 @@ When installing Visual Studio, the following "workload" packages need to be inst
 - Change tabs to Individual components and install package .NET 5.0 Runtime
 
 Within the ASP.NET and web development package the localDB will be installed that the frontend requires.
-In case it does not install using Windows 11 and specific SSD types, manually install Microsoft SQL Server 2019 Express on another Hard drive. Download link: https://www.microsoft.com/de-de/download/details.aspx?id=101064
+In case the SQL Database does not install correctly using Windows 11 in combination with specific SSD types, manually install Microsoft SQL Server 2019 Express on another Hard drive. Download link: https://www.microsoft.com/de-de/download/details.aspx?id=101064
 
 If you need to use the manually installed database, the connection string located here: frontend/src/Server/BlazorBoilerplate.Server/appsettings.json
 must be changed from:
