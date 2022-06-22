@@ -107,10 +107,6 @@ Switching to the Debug menu in VS Code, the adapter can be debugged:
 
 Info: Every backend component has a preconfigured debug profile for VS Code. When opening the debug menu in VS Code, the component name should be recognized automatically.
 
-### AutoCVE Info
-
-When setting up AutoCVE, you must manually install NumPy before installing the requirements.txt, by executing the command **pip install numpy**.
-
 # Multiple debugging
 
 Debugging the entire OMA-ML project can be accomplished by executing the Frontend within Visual Studio, and every Backend component with a separate instance of Visual Studio Code opened in their respective folder.
