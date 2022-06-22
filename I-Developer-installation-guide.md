@@ -34,6 +34,14 @@ We recommend the desktop versions, but the CLI-only version may also be used:
 - Recommended extensions: Python, Pylance, Docker
 - MongoDB Community Server edition. Installation link: https://www.mongodb.com/try/download/community?tck=docs_server. Select **Complete** and Install MongoD as a Service and leave everything to default.
 
+### AutoCVE Info
+
+When setting up AutoCVE, you must manually install NumPy before installing the requirements.txt, by executing the command **pip install numpy**.
+
+### AutoPytorch
+
+You need to download **swin** ([download](https://swig.org/download.html)) and set the **PATH** variable accordingly before installing the dependencies.
+
 # Git Workflow
 ## Clone
 - git clone git@github.com:hochschule-darmstadt/MetaAutoML.git or open with Github Desktop
