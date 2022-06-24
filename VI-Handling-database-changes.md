@@ -4,7 +4,7 @@ This page provides a step-by-step guide on what to do when the database schema c
 
 # Frontend
 
-Our Frontend is based BlazorBoilerplate which uses a MS SQL database. In case of Schema changes of said database, the old database must be migrated or completely wiped to be set up again by BlazorBoilerplate.
+Our Frontend is based on BlazorBoilerplate which uses a MS SQL database. In case of Schema changes of said database, the old database must be migrated or completely wiped to be set up again by BlazorBoilerplate.
 
 Currently, we will use the wipe approach as we might have breaking changes in the schema, which are easier applied by wiping and setting the database up anew.
 
