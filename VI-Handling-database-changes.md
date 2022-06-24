@@ -6,7 +6,7 @@ This page provides a step-by-step guide on what to do when the database schema c
 
 Our Frontend is based on BlazorBoilerplate which uses a MS SQL database. In case of schema changes of said database, the old database must be migrated or completely wiped to be set up again by BlazorBoilerplate.
 
-We will use the wipe approach as we might have breaking changes in the schema, which are easier applied by wiping and setting the database up anew.
+We will use the wipe approach as there might be breaking changes in the schema, which are easier applied by wiping and setting the database up anew.
 
 Visual Studio offers a built-in tool to access the local database, you can open it by searching for "SQL server" in the top search bar. One result should be the **SQL Server-object-explorer**. Which will open in a new tab on the left.
 
