@@ -20,3 +20,14 @@ To delete the database simply right-click and press delete.
 When you restart the frontend, it will automatically set up a new database.
 
 It is recommended to also completely wipe the mongoDB which the backend uses, as we use OMA-ML ids that are linked in the frontend. After a DB wipe the frontend will create new default users with new ids. Therefor leading to dead links within MongoDB.
+
+#Docker
+
+When running OMA-ML using docker compose you need to delete the database volumes to reset it back.
+
+Using docker desktop you can simply go into the volumes section, select metaautoml_mongodata and metaautoml_dbdata then delete them.
+When starting docker compose again it will automatically recreate the required databases.
+
+![image](https://user-images.githubusercontent.com/79153884/175520445-1db75ef8-6e24-490c-bf77-3cad4d805094.png)
+
+It is not required but you can also delete every other volume beginning with metaautoml_* since after a database wipe dead files may live on other volumes.
