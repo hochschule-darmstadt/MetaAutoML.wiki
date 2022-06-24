@@ -1,6 +1,6 @@
 # Introduction
 
-This is meant to be a guide on how to participate in this project in terms of setting up the required development environment as well as the git-workflow and coding guidelines.
+This is a guide on how to participate in this project in terms of setting up the required development environment as well as the git-workflow and coding guidelines.
 
 # Required Tools
 
