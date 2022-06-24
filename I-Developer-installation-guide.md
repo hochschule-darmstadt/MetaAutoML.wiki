@@ -1,6 +1,6 @@
 # Introduction
 
-This is a guide on how to participate in this project in terms of setting up the required development environment as well as the git-workflow and coding guidelines.
+This is a guide on how to participate in this project. Including setting up the required development environment, the git-workflow, and coding guidelines.
 
 # Required Tools
 
@@ -13,7 +13,7 @@ When installing Visual Studio, the following "workload" packages needs to be ins
 - Desktop development with C++ (installs C++ compiler for AutoCVE) only required to debug AutoCVE locally
 - Change tabs to Individual components and install package .NET 5.0 Runtime
 
-Within the ASP.NET and web development package, the localDB (MS SQL Database) will be installed that the frontend requires.
+Within the **ASP.NET and web development** package, the localDB (MS SQL Database) will be installed that the frontend requires.
 In case the MS SQL Database does not install correctly using Windows 11 in combination with specific SSD types, manually install Microsoft SQL Server 2019 Express on another Hard drive. Download link: https://www.microsoft.com/de-de/download/details.aspx?id=101064
 
 If you need to use the manually installed database, the connection string located here: frontend/src/Server/BlazorBoilerplate.Server/appsettings.json
