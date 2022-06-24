@@ -21,7 +21,7 @@ When you restart the frontend, it will automatically set up a new database.
 
 It is recommended to also completely wipe the mongoDB which the backend uses, as we use OMA-ML ids that are linked in the frontend. After a DB wipe the frontend will create new default users with new ids. Therefor leading to dead links within MongoDB.
 
-#Docker
+# Docker
 
 When running OMA-ML using docker compose you need to delete the database volumes to reset it back.
 
