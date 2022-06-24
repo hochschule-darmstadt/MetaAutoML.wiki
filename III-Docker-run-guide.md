@@ -7,7 +7,7 @@ Note that running all Containers simultaneously in docker-compose takes a lot of
 # Quick Start Guide
 
 ## 1. Install required frameworks
-This project depends on Docker desktop and uses make to execute the necessary docker-compose files. While make is not essential for running MetaAutoML it makes things much easier.
+This project depends on Docker desktop and uses **make** to execute the necessary docker-compose files. While **make** is not essential for running MetaAutoML it makes things much easier.
 
 ### 1.1 Install docker desktop
 Get the latest version on their [website.](https://www.docker.com/products/docker-desktop)
