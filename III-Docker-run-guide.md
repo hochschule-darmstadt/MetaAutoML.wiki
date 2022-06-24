@@ -41,13 +41,13 @@ Alternatively you can use Github Desktop to clone the repository.
 After the project is successfully cloned it can be run via Makefile or by running the docker-compose files.
 
 ### Makefile
-Run (in the WSL2 shell) 
+Run (in the WSL2 shell).
 
 `make compose-up-rebuild-with-frontend` 
 
-for a quick start. This command will build and start both the front- and backend.
+For a quick start. This command will build and start both the frontend and backend.
 After the build is finished the output of the AutoML's can be viewed in the console. 
-The frontend is reachable through the browser on 
+The frontend is reachable through the browser on: 
 
 [http://host.docker.internal:53415/](http://host.docker.internal:53415/) 
 
@@ -57,18 +57,16 @@ Here you can try out MetaAutoML either with the provided sample dataset or uploa
 
 ### Without make
 This project can be run without make. The makefile simply executes a series of commands to ensure the docker containers (containing the AutoML adapters and the frontend) start smoothly. 
-Therefore, in order to run this project without make run 
+Therefore, in order to run this project without make run. 
 
 `docker-compose -f docker-compose.yml -f docker-compose-frontend.yml up` 
 
-The frontend is reachable through the browser on 
+The frontend is reachable through the browser on:
 
 [http://host.docker.internal:53415/](http://host.docker.internal:53415/) 
 
 username: **user**, password: **user123**
 
-for quickly starting the front- and backend.
-Alternatively, you can look into the makefile for the executed commands in order to replicate them.
 
 ### Frontend dummy
 For quick and easy testing there is a frontend dummy.
