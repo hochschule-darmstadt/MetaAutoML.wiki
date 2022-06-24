@@ -25,7 +25,7 @@ It is recommended to also completely wipe MongoDB (used by the backend). We use 
 
 When running OMA-ML using docker compose you need to delete the database volumes to reset it back.
 
-Using docker desktop you can simply go into the volumes section and delete, metaautoml_mongodata and metaautoml_dbdata.
+Using docker desktop you can simply go into the volumes section and delete: metaautoml_mongodata and metaautoml_dbdata.
 When starting docker compose again it will automatically recreate the required databases.
 
 ![image](https://user-images.githubusercontent.com/79153884/175520445-1db75ef8-6e24-490c-bf77-3cad4d805094.png)
