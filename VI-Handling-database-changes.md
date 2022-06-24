@@ -1,6 +1,6 @@
 # Introduction
 
-This guide shows step by step what to do when the database schema changes.
+This page provides a step-by-step guide on what to do when the database schema changes.
 
 # Frontend
 
