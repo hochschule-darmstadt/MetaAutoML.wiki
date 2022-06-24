@@ -30,4 +30,4 @@ When you start docker-compose again, it will automatically recreate the required
 
 ![image](https://user-images.githubusercontent.com/79153884/175520445-1db75ef8-6e24-490c-bf77-3cad4d805094.png)
 
-It is not required but you can also delete every other volume beginning with metaautoml_* since after a database wipe dead files may live on other volumes.
+It is not required but you can also delete every other volume beginning with metaautoml_* since after a database wipe, dead files may live on other volumes.
