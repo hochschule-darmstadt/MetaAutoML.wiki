@@ -19,7 +19,7 @@ To delete the database simply right-click and press delete.
 
 When you restart the frontend, it will automatically set up a new database.
 
-It is recommended to also completely wipe MongoDB (used by the backend). We use OMA-ML ids that are linked in the frontend. After a MongoDB wipe the frontend will create new default users with new ids. Therefore leads to dead links within MongoDB.
+It is recommended to also completely wipe MongoDB (used by the backend). We use OMA-ML ids that are linked in the frontend. After a MongoDB wipe the frontend will create new default users with new ids. This leads to dead links within MongoDB.
 
 # Docker
 
