@@ -63,7 +63,7 @@ You need to download **swin** ([download](https://swig.org/download.html)) and s
 ## Pull-Request (PR)
 - The goals of a PR is to review the code changes, document them (PR should be also linked with the issue), and have an integration test 
 - Please only create a PR when the feature is resolved in your opinion and you have made a short test if everything works as expected
-- If one person has done the review for the feature branch the PR can be merged --> means the code changes will visible on the target branch (master)
+- If one person has done the review for the feature branch the PR can be merged. This means the code changes will visible on the target branch (master)
 
 # Coding Guidelines
 In this project, we want to follow the [PEP 8 -- Style Guide for Python Code](https://www.python.org/dev/peps/pep-0008/)
