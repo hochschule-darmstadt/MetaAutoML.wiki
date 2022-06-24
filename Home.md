@@ -1,4 +1,4 @@
-# Chapters
+# Pages
 - [Developer installation guide](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/I-Developer-installation-guide)
 - [Debug guide](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/II-Debug-guide)
 - [Docker run guide](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/III-Docker-run-guide)
