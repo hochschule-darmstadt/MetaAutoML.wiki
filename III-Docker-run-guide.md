@@ -35,6 +35,8 @@ becomes
 
 `git clone https://github.com/hochschule-darmstadt/MetaAutoML.git`.
 
+Alternatively you can use Github Desktop to clone the repository.
+
 ## 3. Run the project
 After the project is successfully cloned it can be run via Makefile or by running the docker-compose files.
 
