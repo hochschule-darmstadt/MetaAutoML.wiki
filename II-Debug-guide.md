@@ -97,11 +97,6 @@ Before any Adapter can be locally debugged a temporary change needs to be made.
 Within the AutoML Folder, open the file **config/config.json**. 
 Example location within AutoCVE: https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/adapters/AutoCVE/config/config.json
 
-Here the IP address needs to be set to local host for debug purposes, change the entry **"grpc-server-address"** from **"0.0.0.0"** to **"127.0.0.1"**.
-
-Info do not submit the **127.0.0.1** address, always submit the **0.0.0.0**.
-The address **0.0.0.0** is required by docker but won´t work for local debugging.
-
 Switching to the Debug menu in VS Code, the adapter can be debugged:
 ![image](https://user-images.githubusercontent.com/79153884/174577866-87ae665d-5f12-4fec-89d5-9ef81fb589db.png)
 
