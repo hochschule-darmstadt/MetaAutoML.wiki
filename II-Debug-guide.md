@@ -28,6 +28,7 @@ Info: when reaching the main page after login in, you might be greeted by a mass
 #### Entity generator
 
 When the Data model from the Frontend has been changed, the BlazorBoilerplate.EntityGenerator needs to be executed once using the debug menu.
+
 ![image](https://user-images.githubusercontent.com/79153884/174582469-e7b680b0-7c91-43a8-bab0-ea74b4ddbf26.png)
 
 If this is not performed the project will produce errors during runtime when a changed component is used.
