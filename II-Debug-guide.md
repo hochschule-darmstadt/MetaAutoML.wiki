@@ -5,7 +5,7 @@ You should have installed all required tools before beginning this guide, the in
 
 # Frontend
 
-No further steps are required, you can start debugging the frontend Project. 
+After following the developer installation guide (Chapter I), you can start debugging the frontend Project. 
 Open Visual Studio and select the [BlazorBoilerplate.sln](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/frontend/src/BlazorBoilerplate.sln) file as "open as project" source.
 Select the BlazorBoilerplate.Server project in the top bar next to the debug buttons:
 
