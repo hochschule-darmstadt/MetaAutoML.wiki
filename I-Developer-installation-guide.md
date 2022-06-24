@@ -54,14 +54,14 @@ You need to download **swin** ([download](https://swig.org/download.html)) and s
 --> for this goal we work in feature branches until Issue/Feature is finished:
 ## Feature Branch
 - A feature branch is related to one issue
-- the target branch for this feature branch is the master, therefore it is recommended to branch out from it
+- The target branch for this feature branch is the master. Therefore it is recommended to branch out from it
 - In this feature branch we will do all of our changes
 - Before we can make the changes visible on the master we need to make sure that all of our code is still runnable:
 ##  Testing
-- test framework still under development --> custom test
+- Test framework still under development --> custom test
 - After a successful check we can create a Pull-Request:
 ## Pull-Request (PR)
-- Goal of a PR is to review the code changes, document them (PR should be also linked with the issue), and have an integration test 
+- The goals of a PR is to review the code changes, document them (PR should be also linked with the issue), and have an integration test 
 - Please only create a PR when the feature is resolved in your opinion and you have made a short test if everything works as expected
 - If one person has done the review for the feature branch the PR can be merged --> means the code changes will visible on the target branch (master)
 
