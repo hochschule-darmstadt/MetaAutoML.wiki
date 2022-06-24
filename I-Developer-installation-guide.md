@@ -41,6 +41,7 @@ When setting up AutoCVE, you must manually install NumPy before installing the r
 ### AutoPytorch
 
 You need to download **swin** ([download](https://swig.org/download.html)) and set the **PATH** variable accordingly before installing the dependencies.
+(Info: currently auto Pytorch isn't supported by windows)
 
 # Git Workflow
 ## Clone
