@@ -36,7 +36,7 @@ We recommend the desktop versions, but the CLI-only version may also be used:
 
 ### AutoCVE Info
 
-When setting up AutoCVE, you must manually install NumPy before installing the requirements.txt, by executing the command **pip install numpy**.
+When setting up AutoCVE, you must manually install NumPy before installing the requirements.txt. Do this by executing the command **pip install numpy**.
 
 ### AutoPytorch
 
