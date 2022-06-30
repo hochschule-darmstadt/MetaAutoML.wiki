@@ -94,3 +94,34 @@ This is a python script from which GRPC commands can be sent to the backend to q
     This will start a classification task with all AutoML adapters on the titanic dataset.
 
 Alternatively, you can run the dummy.py file with the `help` argument to show additional commands.
+
+# Error handling
+
+While trying to build docker compose some docker errors might occur, following errors have been observed with their respective workarounds:
+
+## ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE
+
+![image](https://user-images.githubusercontent.com/79153884/176607802-5e199fbf-b013-4fcc-9e82-582d73764e31.png)
+
+The above error has been observed with several adapters. It implies a downloaded package is not intact as their SHA do not match.
+
+Workaround: just restart the docker compose build process.
+
+## failed to solve: executor failed running ....
+
+![image](https://user-images.githubusercontent.com/79153884/176608268-fe4c2745-e7cf-40e0-bc1b-b6cdb115806b.png)
+
+The above error has been observed with the AutoPytorch adapter. It implies that the fetching of additional packages did not work.
+
+Workaround: just restart the docker compose build process.
+
+## Error response from daemon: Ports are not available: exposing port TCP
+
+![image](https://user-images.githubusercontent.com/79153884/176608693-6b4fed97-d2c0-471b-8b5d-06849fc6902a.png)
+
+The above error has been observed with the frontend. It implies while starting the docker container the predetermined port within docker compose could not be bound in the local system (port already in use, most likely).
+
+Workaround: Change both assigned ports required by the frontend to different ports in the docker-compose-frontent.yml file
+
+Example:
+![image](https://user-images.githubusercontent.com/79153884/176608977-6712e79a-bfdf-4103-8d11-1b6833415c95.png)
