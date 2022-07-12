@@ -40,8 +40,15 @@ When setting up AutoCVE, you must manually install NumPy before installing the r
 
 ### AutoPytorch
 
-You need to download **swin** ([download](https://swig.org/download.html)) and set the **PATH** variable accordingly before installing the dependencies.
+You need to download **swig** ([download](https://swig.org/download.html)) and set the **PATH** variable accordingly before installing the dependencies.
 (Info: currently auto Pytorch isn't supported by windows)
+
+### AlphaD3M
+
+When setting up AlphaD3M, you must manually install NumPy before installing the requirements.txt. Do this by executing the command **pip install numpy**.
+
+On Windows, you must manually install SciPy: [download SciPy-1.8.1-cp39-cp39-win_amd64.whl](https://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy).
+Execute it in the venv of AlphaD3M *pip install SciPy-1.8.1-cp39-cp39-win_amd64.whl*.
 
 # Git Workflow
 ## Clone
