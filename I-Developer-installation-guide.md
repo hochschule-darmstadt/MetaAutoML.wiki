@@ -45,10 +45,11 @@ You need to download **swig** ([download](https://swig.org/download.html)) and s
 
 ### AlphaD3M
 
-When setting up AlphaD3M, you must manually install NumPy before installing the requirements.txt. Do this by executing the command **pip install numpy**.
+Important, a Python 3.8.x env is required.
 
-On Windows, you must manually install SciPy: [download SciPy-1.8.1-cp39-cp39-win_amd64.whl](https://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy).
-Execute it in the venv of AlphaD3M *pip install SciPy-1.8.1-cp39-cp39-win_amd64.whl*.
+On Windows, you must manually install SciPy: [download scipy‑1.4.1‑cp35‑cp35m‑win_amd64.whl](https://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy).
+Depending on the venv, you might need to rename the tags. Check compatible tags using: pip debug --verbose. And rename the file appropriately.
+Then execute it in the venv of AlphaD3M *pip install scipy-1.4.1-py35-none-win_amd64.whl*.
 
 # Git Workflow
 ## Clone
