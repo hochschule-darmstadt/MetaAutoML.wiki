@@ -47,9 +47,12 @@ You need to download **swig** ([download](https://swig.org/download.html)) and s
 
 Important, a Python 3.8.x env is required.
 
+#### Windows debug not setup successfully yet 
 On Windows, you must manually install SciPy: [download scipy‑1.4.1‑cp35‑cp35m‑win_amd64.whl](https://www.lfd.uci.edu/~gohlke/pythonlibs/#scipy).
 Depending on the venv, you might need to rename the tags. Check compatible tags using: pip debug --verbose. And rename the file appropriately.
 Then execute it in the venv of AlphaD3M *pip install scipy-1.4.1-py35-none-win_amd64.whl*.
+
+Using ubuntu, install *sudo apt-get install python3.x-dev* and python 3.8 and setup a venv in vscode and follow the dockfile installation.
 
 # Git Workflow
 ## Clone
