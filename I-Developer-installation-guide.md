@@ -7,11 +7,10 @@ This is a guide on how to participate in this project. Including setting up the 
 ## IDE
 
 ### Frontend development:
-- Visual Studio 2019 or 2022 Community. Download link: https://visualstudio.microsoft.com/de/downloads/
+- Visual Studio 2022 Community. Download link: https://visualstudio.microsoft.com/de/downloads/
 When installing Visual Studio, the following "workload" packages needs to be installed:
 - ASP.NET and Web development
 - Desktop development with C++ (installs C++ compiler for AutoCVE) only required to debug AutoCVE locally
-- Change tabs to Individual components and install package .NET 5.0 Runtime
 
 Within the **ASP.NET and web development** package, the localDB (MS SQL Database) will be installed. This is required by the frontend.
 In case the MS SQL Database does not install correctly using Windows 11 in combination with specific SSD types, manually install Microsoft SQL Server 2019 Express on another Hard drive. Download link: https://www.microsoft.com/de-de/download/details.aspx?id=101064
