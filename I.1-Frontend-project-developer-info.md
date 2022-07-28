@@ -20,7 +20,16 @@ The listed project follows a similar folder Structure, (note: not every folder i
 
 ## Razor component difference
 
-In blazor anything that is rendered in the browser is a razor component, but components can have different types depending on keywords in the code:
+In blazor anything that is rendered in the browser is a razor component, but components can be of different types depending on keywords in the code:
 - *@inherits RootLayout*: Makes a layout component that provides the general structure of the web-apps structure. The MainLayout.razor is what every user is sees as the default layout. Additional there is a LoginLayout.razor, for the structure of the login page, as well as an AdminLayout.razor to display a separate layout for admin users when they switch to the admin interface.
 - *@page "/datasets/{id}"*: Makes a page component that provides the structure for a sub-page inside the body of the web app. A page URL is always unique and can be a string or a mix of string and parameters.
 - *no keyword*: Makes a normal razor component which can be used within the layout, pages or other simple components.
+
+## Important component imports
+
+When creating a new page or component some "imports" are of relevance depending on the goal of said page or component:
+- Razor component difference, see above if required
+- "@inject IStringLocalizer<Global> L": Used for internationalizing strings, currently only needed for the default features by the template, should always be included.
+- "@inject IApiClient apiClient": Used to interact with the backend API, see backend on how to expand the apiClient with new methods.
+- "@inject IViewNotifier viewNotifier": Used to display notification messages.
+- "@attribute [Authorize]": Used to restrict pages to only logged-in users, always include in page components. (will redirect a user to the login page if not logged in).
