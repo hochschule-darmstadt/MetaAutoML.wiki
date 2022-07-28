@@ -29,7 +29,7 @@ In blazor anything that is rendered in the browser is a razor component, but com
 
 When creating a new page or component some "imports" are of relevance depending on the goal of said page or component:
 - Razor component difference, see above if required
-- "@inject IStringLocalizer<Global> L": Used for internationalizing strings, currently only needed for the default features by the template, should always be included.
-- "@inject IApiClient apiClient": Used to interact with the backend API, see backend on how to expand the apiClient with new methods.
-- "@inject IViewNotifier viewNotifier": Used to display notification messages.
-- "@attribute [Authorize]": Used to restrict pages to only logged-in users, always include in page components. (will redirect a user to the login page if not logged in).
+- *@inject IStringLocalizer<Global> L*: Used for internationalizing strings, currently only needed for the default features by the template, should always be included.
+- *@inject IApiClient apiClient*: Used to interact with the backend API, see backend on how to expand the apiClient with new methods.
+- *@inject IViewNotifier viewNotifier*: Used to display notification messages.
+- *@attribute [Authorize]*: Used to restrict pages to only logged-in users, always include in page components. (will redirect a user to the login page if not logged in).
