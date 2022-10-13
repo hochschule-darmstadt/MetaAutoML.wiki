@@ -1,99 +1,110 @@
 # Introduction
 
-This page details the relevant locations of the Blazor frontend project. The official template documentation can be found [here](https://blazor-boilerplate.readthedocs.io/en/latest/index.html).
+This is a guide on how to set up the debug environment for this project as well as how to debug multiple components at the same time.
+You should have installed all required tools before beginning this guide, the installation guide can be found here [Installation guide](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/Developer-Guide#required-tools).
 
 # Frontend
 
-This section will introduce all files/folders which are relevant to making or changing pages/components.
+After following the developer installation guide (Chapter I), you can start debugging the frontend Project.
+Open Visual Studio and select the [BlazorBoilerplate.sln](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/frontend/src/BlazorBoilerplate.sln) file as "open as project" source.
+Select the BlazorBoilerplate.Server project in the top bar next to the debug buttons:
 
-All frontend pages and components lie within: 
- - *Shared.Modules.BlazorBoilerplate.Theme.Material.Demo*: files displayed to accounts with the user role.
- - *Shared.Modules.BlazorBoilerplate.Theme.Material.Admin*: files displayed to accounts with the admin role.
- - *Shared.Modules.BlazorBoilerplate.Theme.Material*: shared files between everyone.
+![image](https://user-images.githubusercontent.com/79153884/174568992-79c8228e-5af8-400f-8d09-8998a93231e9.png)
 
-One Exception is the base index page which can be found here: *Server.BlazorBoilerplate.Server.Pages._index.cshtml* This provides the basic HTML page template.
+Info: if this is the first time starting the application, it might take a while before the web page is displayed. Blazor is setting up the database.
 
-The listed project follows a similar folder Structure, (note: not every folder is present all of them):
-- *Pages*: contains razor components that represent pages
-- *Services*: contains service classes
-- *Shared/Components*: contains razor components
-- *Shared/Layout*: contains razor component that represent layouts
-- *wwwroot*: contains addiction files that are provision in the browser
+After a while a browser with the page will open automatically:
 
-## Razor component difference
+![image](https://user-images.githubusercontent.com/79153884/174569308-c1aee8a0-ed2a-4441-ba2f-dfed3b918ce5.png)
 
-In blazor anything that is rendered in the browser is a razor component, but components can be of different types depending on keywords in the code:
-- *@inherits RootLayout*: Makes a layout component that provides the general structure of the web-apps structure. The MainLayout.razor is what every user is sees as the default layout. Additional there is a LoginLayout.razor, for the structure of the login page, as well as an AdminLayout.razor to display a separate layout for admin users when they switch to the admin interface.
-- *@page "/datasets/{id}"*: Makes a page component that provides the structure for a sub-page inside the body of the web app. A page URL is always unique and can be a string or a mix of string and parameters.
-- *no keyword*: Makes a normal razor component which can be used within the layout, pages or other simple components.
+You can login using the default user:
 
-## Important component imports
+Name: **user**
 
-When creating a new page or component some "imports" are of relevance depending on the goal of said page or component:
-- Razor component difference, see above if required
-- *@inject IStringLocalizer<Global> L*: Used for internationalizing strings, currently only needed for the default features by the template, should always be included.
-- *@inject IApiClient apiClient*: Used to interact with the backend API, see backend on how to expand the apiClient with new methods.
-- *@inject IViewNotifier viewNotifier*: Used to display notification messages.
-- *@attribute [Authorize]*: Used to restrict pages to only logged-in users, always include in page components. (will redirect a user to the login page if not logged in).
+Password: **user123**
+
+Info: when reaching the main page after login in, you might be greeted by a massive error message. This message lets you know that the controller can not be reached. You need to start the controller project and reload the page.
+
+#### Entity generator
+
+When the Data model from the Frontend has been changed, the BlazorBoilerplate.EntityGenerator needs to be executed once using the debug menu.
+
+![image](https://user-images.githubusercontent.com/79153884/174582469-e7b680b0-7c91-43a8-bab0-ea74b4ddbf26.png)
+
+If this is not performed the project will produce errors during runtime when a changed component is used.
 
 # Backend
 
-## Proto messages
+Each component within the Backend can be opened up individually using Visual Studio Code and the "open folder" option.
 
-The frontend project does not require a compiled version of the .proto files like in python. But all up-to-date .proto files must be present inside the project and will automatically be compiled during execution.
-The location of the .proto files is:
-- *Shared.BlazorBoilerplate.Constants.Protos*: If a new .proto file is added or a filename is changed the *Shared.BlazorBoilerplate.Constants* project file must be updated accordingly.
+## Controller
 
-## Backend API
+Open Visual Studio Code and open the folder "controller".
 
-The Backend server project provides the API used by the frontend (ApiClient) to POST/GET data. The project can be found here: *Server/BlazorBoilerplate.Server*, the following folders, and file are relevant to providing new or update API functionality:
-- *Controllers*: The API entry point
-- *Managers*: The implementation of API functionality
-- *Startup.cs*
+### Set up the virtual environment (venv)
 
-### How to add new API endpoint
+Next, open a new Terminal, Menu: Terminal->New Terminal.
+This will open a new Terminal at the bottom of VS Code. Check the path of the prompt that you are within the controller folder:
+![image](https://user-images.githubusercontent.com/79153884/174572049-a2c5db05-61fc-4be4-a8d4-adc09d18b68f.png)
 
-In Blazor API endpoints are defined with their name, for example: localhost/api/Something/GetSomething.
-- *api*: informs the backend that it must root this request to the API controllers
-- *Something*: tells which controller is responsible
-- *GetSomething*: tells the controller which method is being called
+And execute the command: **python -m venv .venv**
+This will create a new virtual environment within the controller folder, which will be used to install dependencies and debug the controller.
+Now you should be able to see a new folder: .venv:
 
-If we want to add an entirely new controller endpoint following steps must be performed:
-- *Add a Manager interface*: we use Manager classes to perform logic to abstract it from the controller. For this, we must create a new manager class responsible for the new controller's action. But before that, we need to define the functionality of said manager class in an interface class.
-This is needed so the manager can be injected during runtime.
-Within *Shared.BlazorBoilerplate.Infrastructure.Server* lies in the Interface classes. Here a new Interface must be created. Important is the naming scheme: The type name is always used in the naming for all related component, for example from Dataset:
-- *IDatasetManager*: Interface class name
-- *DatasetManager*: Manager class name
-- *DatasetController*: Controller class name
+![image](https://user-images.githubusercontent.com/79153884/174572427-6e778965-1b26-4f8a-8712-9e0f8c47e4b7.png)
 
-Notice: When creating the interface it is important to set the accessibility to public, default is internal but with internal the interface can not be used by the other projects.
-Use the IDatasetManager interface as an example of how to design an interface method.
-The return type of every method is *Task<ApiResponse>* within the ApiResponse other objects can be returned.
+VS Code will display a popup if you want to use the newly created venv for debugging. Simply press yes.
+Now we are located within said venv, which we can check looking at the bottom right of VS Code:
+![image](https://user-images.githubusercontent.com/79153884/174572811-3b038add-a0b9-4850-a59c-e6d5f267c2e9.png)
 
-DTO notice: blazor uses Data Transfer Objects, to avoid sending logic code to the frontend. If Data is received or sent by the Method each DTO must be first created inside: *Shared.BlazorBoilerplate.Shared.Dto*. (don't forget to set the accessibility to public of the DTO !!).
-For DTOs use the respective naming scheme, for example, the *GetDataset* method:
-- *GetDatasetRequestDto*: for the Dto that gets sent to the controller
-- *GetDatasetResponseDto*: for the Dto that is returned from the controller
+In case nothing with Python is displayed, manually select any Python file first within VS Code.
+In case, you only see your current Python version without any **venv** annotation like is the screenshot, press that number, and VS Code will prompt you to choose between all available environments:
 
-Next create the new Manager class within *Server/BlazorBoilerplate.Server.Managers*. Important dependencies, the manager will be registered as a service, and therefor will have access to other services to be injected. Following important dependencies exists:
-- *ApplicationDbContext _dbContext*: to access the frontends SQL database (currently irrelevant for us mostly)
-- *ControllerService.ControllerServiceClient _client*: to access the GRPC interface to the controller.
-- *IHttpContextAccessor _httpContextAccessor*: to access the HTTP context of the user request, required to get the OMA-ML user ID
-- *ICacheManager _cacheManager*: to access the redis cache to manage Ontology objects.
+![image](https://user-images.githubusercontent.com/79153884/174573239-9579e430-8932-4774-bba2-24d80075e70f.png)
 
-Those dependencies must be requested in the constructor of the manager to be accessible during a session. See DatasetManager for correct implementation
+Now select the one with the venv path.
 
-Next a new Controller must be created inside the *Server/BlazorBoilerplate.Server.Controllers* folder. When using the empty default override the class and method keywords by using the one inside the DatasetController. The Controller requires the injection of our previously created Manager
+Finally, open up a **new** Terminal. The new Terminal will use the newly created venv. If a terminal is located within the venv, it will display the name of the venv as a prefix before the prompt:
 
-The final step to providing the new API endpoint is to register the Manager as a service in the *Server/BlazorBoilerplate.Server.Startup.cs* file.
-Arround line 150~ you can find a service comment block, below are all new services registered we use.
+![image](https://user-images.githubusercontent.com/79153884/174574767-4019d0be-bc9c-44c6-b4f0-e4cbc93b8a4d.png)
 
-### How to Update an Endpoint.
-Following the same guide on how to add a new endpoint. But instead of creating new files, the current ones are updated and no new service need to be registered as it is already present.
+Now all required packages can be installed, by executing the command: **pip install -r .\requirements.txt**
 
-### Update ApiClient
+This process might take a while.
+In case you receive an error message with "check the permissions", reopen VS Code with Administrator privilege and re-execute the dependencies installation. (Don´t forget to check that the terminal is using the venv!)
 
-If a new endpoint is added or already existing one is updated, the ApiClient must be updated to allow the frontend to use it.
-- *Shared.BlazorBoilerplate.Shared.Interfaces.IApiClient.cs*: the Interface location
-- *Shared.BlazorBoilerplate.Shared.Services.ApiClient.cs*: the implementation location
- 
+### Debug
+
+Switching to the Debug menu in VS Code, the controller can be debugged:
+![image](https://user-images.githubusercontent.com/79153884/174575452-1aaf2a16-2b32-4139-af19-a7f5508690c6.png)
+
+Info: Every backend component has a preconfigured debug profile for VS Code. When opening the debug menu in VS Code, the component name should be recognized automatically.
+
+## Adapter
+
+Open Visual Studio Code and open the AutoML folder for the specific AutoML you want to set up/debug. The specific implementation of each AutoML Adapter can be found within the folder "adapter".
+
+Example: If you want to set up the AutoCVE Adapter open the folder: "/adapters/AutoCVE"
+
+### Set up the virtual environment
+
+Follow the instruction for setting up a virtual environment above [HERE](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/II-Debug-guide#set-up-the-virtual-environment).
+But instead of the controller folder, check that the terminal is within the respective AutoML adapter folder.
+
+### Debug
+
+Before any Adapter can be locally debugged a temporary change needs to be made.
+Within the AutoML Folder, open the file **config/config.json**.
+Example location within AutoCVE: https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/adapters/AutoCVE/config/config.json
+
+Switching to the Debug menu in VS Code, the adapter can be debugged:
+![image](https://user-images.githubusercontent.com/79153884/174577866-87ae665d-5f12-4fec-89d5-9ef81fb589db.png)
+
+Info: Every backend component has a preconfigured debug profile for VS Code. When opening the debug menu in VS Code, the component name should be recognized automatically.
+
+# Multiple debugging
+
+Debugging the entire OMA-ML project can be accomplished by executing the Frontend within Visual Studio, and every Backend component with a separate instance of Visual Studio Code opened in their respective folder.
+It is important to note that debugging all AutoML Adapters at the same time might require a lot of resources, therefore only recommended for strong multicore systems.
+
+If that is not possible, it is also viable to only execute one AutoML solution. The frontend will display every AutoML Adapter as failed in such a case, but the running AutoML will not be influenced by that.

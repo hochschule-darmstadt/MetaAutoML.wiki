@@ -1,12 +1,12 @@
 # Introduction
 
 This is a guide on how to set up the debug environment for this project as well as how to debug multiple components at the same time.
-You should have installed all required tools before beginning this guide, the installation guide can be found here [Installation guide](https://github.com/hochschule-darmstadt/MetaAutoML/wiki/Developer-Guide#required-tools).
+You should have installed all required tools recommended inside the Developer installation guide before beginning this guide.
 
 # Frontend
 
 After following the developer installation guide (Chapter I), you can start debugging the frontend Project.
-Open Visual Studio and select the [BlazorBoilerplate.sln](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/frontend/src/BlazorBoilerplate.sln) file as "open as project" source.
+Open Visual Studio and select the [BlazorBoilerplate.sln](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/frontend/src/BlazorBoilerplate.sln) file as "open a project or solution" source.
 Select the BlazorBoilerplate.Server project in the top bar next to the debug buttons:
 
 ![image](https://user-images.githubusercontent.com/79153884/174568992-79c8228e-5af8-400f-8d09-8998a93231e9.png)
@@ -25,21 +25,13 @@ Password: **user123**
 
 Info: when reaching the main page after login in, you might be greeted by a massive error message. This message lets you know that the controller can not be reached. You need to start the controller project and reload the page.
 
-#### Entity generator
-
-When the Data model from the Frontend has been changed, the BlazorBoilerplate.EntityGenerator needs to be executed once using the debug menu.
-
-![image](https://user-images.githubusercontent.com/79153884/174582469-e7b680b0-7c91-43a8-bab0-ea74b4ddbf26.png)
-
-If this is not performed the project will produce errors during runtime when a changed component is used.
-
 # Backend
 
 Each component within the Backend can be opened up individually using Visual Studio Code and the "open folder" option.
 
 ## Controller
 
-Open Visual Studio Code and open the folder "controller".
+Open Visual Studio Code and open the [controller](https://github.com/hochschule-darmstadt/MetaAutoML/tree/main/controller) folder.
 
 ### Set up the virtual environment (venv)
 

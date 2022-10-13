@@ -29,6 +29,11 @@ must be changed from:
 * (localdb)\MSSQLLocalDB -> localhost\SQLEXPRESS
 In such cases be aware not to submit the appsettings.json when making commits.
 
+### Backend development
+
+* Visual Studio Code. Download link: [https://code.visualstudio.com/Download](https://code.visualstudio.com/Download)
+* Extensions: Python, Pylance, Docker, autoDocstring, vscode-proto3, Stardog RDF Grammars
+
 ## Misc
 
 The desktop versions are recommended, but the CLI-only version may also be used for docker and git:
@@ -36,13 +41,8 @@ The desktop versions are recommended, but the CLI-only version may also be used 
 * Docker Desktop. Download link: https://www.docker.com/products/docker-desktop/
 * Github Desktop. Download link: https://desktop.github.com/
 * Python, recommended version 3.9: Download link: https://www.python.org/downloads/
-* Redis server. Download link: https://github.com/microsoftarchive/redis/releases
-
-### Backend development
-
-* Visual Studio Code. Download link: https://code.visualstudio.com/Download
-* Extensions: Python, Pylance, Docker, autoDocstring, vscode-proto3, Stardog RDF Grammars
-* MongoDB Community Server edition. Installation link: https://www.mongodb.com/try/download/community?tck=docs\_server. Select **Complete** and Install MongoD as a Service and leave everything to default. The installer will also install MongoDBCompass, the client software to inspect MongoDB.
+* Redis server. Download link: [https://github.com/microsoftarchive/redis/releases](https://github.com/microsoftarchive/redis/releases)
+* MongoDB Community Server edition. Installation link: [https://www.mongodb.com/try/download/community?tck=docs\_server](https://www.mongodb.com/try/download/community?tck=docs_server). Select **Complete** and Install MongoD as a Service and leave everything to default. The installer will also install MongoDBCompass, the client software to inspect MongoDB.
 
 ## Clone the repository
 
