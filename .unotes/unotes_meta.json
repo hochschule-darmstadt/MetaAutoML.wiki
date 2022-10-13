@@ -8,9 +8,8 @@
     "Developer-installation-guide": 2,
     "Git-workflow": 3,
     "Coding-guideline": 4,
-    "Debug-guide": 5,
-    "Dveloper-info": 6,
     "System-Architecture": 7,
-    "Handling-database-changes": 8
+    "Developer-info": 6,
+    "Developer-debug-guide": 5
   }
 }
