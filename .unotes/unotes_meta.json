@@ -4,12 +4,12 @@
   "folders": {},
   "files": {
     "Home": 0,
-    "Docker-run-guide": 1,
-    "Developer-installation-guide": 2,
     "Git-workflow": 3,
     "Coding-guideline": 4,
     "System-Architecture": 7,
     "Developer-info": 6,
-    "Developer-debug-guide": 5
+    "Developer-debug-guide": 5,
+    "1.-Docker-run-guide": 1,
+    "2.-Developer-installation-guide": 2
   }
 }
