@@ -40,6 +40,9 @@ The desktop versions are recommended, but the CLI-only version may also be used 
 - Extensions: Python, Pylance, Docker, autoDocstring, vscode-proto3, Stardog RDF Grammars
 - MongoDB Community Server edition. Installation link: https://www.mongodb.com/try/download/community?tck=docs_server. Select **Complete** and Install MongoD as a Service and leave everything to default. The installer will also install MongoDBCompass, the client software to inspect MongoDB.
 
+### Set up repository
+After having installed the required tools, the MetaAutoML repository can be cloned locally. Open GitHub Desktop and select **Clone a repository from the Internet...**. Within the new dialog select the **URL** tab, and insert the repository URL: **https://github.com/hochschule-darmstadt/MetaAutoML.wiki.git**. It is recommended to select a short local path to avoid any issues with long paths within Python (clone the repository on your desktop for example).
+
 ### AutoCVE Info
 
 When setting up AutoCVE, you must manually install NumPy before installing the requirements.txt. Do this by executing the command **pip install numpy**.
