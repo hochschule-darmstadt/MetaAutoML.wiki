@@ -38,7 +38,7 @@ The desktop versions are recommended, but the CLI-only version may also be used 
 ### Backend development
 - Visual Studio Code. Download link: https://code.visualstudio.com/Download
 - Extensions: Python, Pylance, Docker, autoDocstring, vscode-proto3, Stardog RDF Grammars
-- MongoDB Community Server edition. Installation link: https://www.mongodb.com/try/download/community?tck=docs_server. Select **Complete** and Install MongoD as a Service and leave everything to default.
+- MongoDB Community Server edition. Installation link: https://www.mongodb.com/try/download/community?tck=docs_server. Select **Complete** and Install MongoD as a Service and leave everything to default. The installer will also install MongoDBCompass, the client software to inspect MongoDB.
 
 ### AutoCVE Info
 
