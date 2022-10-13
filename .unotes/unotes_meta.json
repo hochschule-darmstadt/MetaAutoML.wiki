@@ -4,13 +4,13 @@
   "folders": {},
   "files": {
     "Home": 0,
-    "V-System-Architecture": 7,
-    "VI-Handling-database-changes": 8,
-    "I.1-developer-info": 6,
-    "IV-Coding-guideline": 4,
-    "V-Debug-guide": 5,
     "Docker-run-guide": 1,
     "Developer-installation-guide": 2,
-    "Git-workflow": 3
+    "Git-workflow": 3,
+    "Coding-guideline": 4,
+    "Debug-guide": 5,
+    "Dveloper-info": 6,
+    "System-Architecture": 7,
+    "Handling-database-changes": 8
   }
 }
