@@ -1,6 +1,13 @@
 # Introduction
 
-This is a guide on how to participate in this project. Including setting up the required development environment, the git-workflow, and coding guidelines.
+This is the installation guide to set up the development environment for OMA-ML locally. 
+Including setting up the required development environment, the git workflow, and coding guidelines.
+
+# Hardware requirements
+
+The entire setup requires a lot of computation power to run the tools and OMA-ML at the same time in a developer setting. 
+It is recommended to have at least a Quad-core (Physical cores) CPU and 16GB of RAM. 
+Most components of OMA-ML can run on Windows 10/11, Mac OS, or Linux, but the frontend component is dependent on Visual Studio IDE which is currently only available for Windows or Mac OS.
 
 # Required Tools
 
@@ -8,11 +15,11 @@ This is a guide on how to participate in this project. Including setting up the 
 
 ### Frontend development:
 - Visual Studio 2022 Community. Download link: https://visualstudio.microsoft.com/de/downloads/
-When installing Visual Studio, the following "workload" packages needs to be installed:
-- ASP.NET and Web development
-- Desktop development with C++ (installs C++ compiler for AutoCVE) only required to debug AutoCVE locally
+When installing Visual Studio, the following "workload" packages are required:
+- ASP.NET and web development
+- Desktop development with C++ (installs C++ compiler for some Adapters) 
 
-Within the **ASP.NET and web development** package, the localDB (MS SQL Database) will be installed. This is required by the frontend.
+Within the **ASP.NET and web development** package, the localDB (MS SQL Database) will be installed. This is required by the frontend component.
 In case the MS SQL Database does not install correctly using Windows 11 in combination with specific SSD types, manually install Microsoft SQL Server 2019 Express on another Hard drive. Download link: https://www.microsoft.com/de-de/download/details.aspx?id=101064
 
 If you need to use the manually installed database, the connection string located here: frontend/src/Server/BlazorBoilerplate.Server/appsettings.json
@@ -21,12 +28,12 @@ must be changed from:
 In such cases be aware not to submit the appsettings.json when making commits.
 
 ## Misc
-We recommend the desktop versions, but the CLI-only version may also be used:
+The desktop versions are recommended, but the CLI-only version may also be used for docker and git:
 
 - Docker Desktop. Download link: https://www.docker.com/products/docker-desktop/
 - Github Desktop. Download link: https://desktop.github.com/
 - Python, recommended version 3.9: Download link: https://www.python.org/downloads/
-
+- Redis server. Download link: https://github.com/microsoftarchive/redis/releases
 
 ### Backend development
 - Visual Studio Code. Download link: https://code.visualstudio.com/Download
