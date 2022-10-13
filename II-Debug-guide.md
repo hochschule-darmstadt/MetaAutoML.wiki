@@ -5,7 +5,7 @@ You should have installed all required tools before beginning this guide, the in
 
 # Frontend
 
-After following the developer installation guide (Chapter I), you can start debugging the frontend Project. 
+After following the developer installation guide (Chapter I), you can start debugging the frontend Project.
 Open Visual Studio and select the [BlazorBoilerplate.sln](https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/frontend/src/BlazorBoilerplate.sln) file as "open as project" source.
 Select the BlazorBoilerplate.Server project in the top bar next to the debug buttons:
 
@@ -39,7 +39,7 @@ Each component within the Backend can be opened up individually using Visual Stu
 
 ## Controller
 
-Open Visual Studio Code and open the folder "controller". 
+Open Visual Studio Code and open the folder "controller".
 
 ### Set up the virtual environment (venv)
 
@@ -64,14 +64,13 @@ In case, you only see your current Python version without any **venv** annotatio
 
 Now select the one with the venv path.
 
-
 Finally, open up a **new** Terminal. The new Terminal will use the newly created venv. If a terminal is located within the venv, it will display the name of the venv as a prefix before the prompt:
 
 ![image](https://user-images.githubusercontent.com/79153884/174574767-4019d0be-bc9c-44c6-b4f0-e4cbc93b8a4d.png)
 
 Now all required packages can be installed, by executing the command: **pip install -r .\requirements.txt**
 
-This process might take a while. 
+This process might take a while.
 In case you receive an error message with "check the permissions", reopen VS Code with Administrator privilege and re-execute the dependencies installation. (Don´t forget to check that the terminal is using the venv!)
 
 ### Debug
@@ -83,7 +82,7 @@ Info: Every backend component has a preconfigured debug profile for VS Code. Whe
 
 ## Adapter
 
-Open Visual Studio Code and open the AutoML folder for the specific AutoML you want to set up/debug. The specific implementation of each AutoML Adapter can be found within the folder "adapter". 
+Open Visual Studio Code and open the AutoML folder for the specific AutoML you want to set up/debug. The specific implementation of each AutoML Adapter can be found within the folder "adapter".
 
 Example: If you want to set up the AutoCVE Adapter open the folder: "/adapters/AutoCVE"
 
@@ -95,7 +94,7 @@ But instead of the controller folder, check that the terminal is within the resp
 ### Debug
 
 Before any Adapter can be locally debugged a temporary change needs to be made.
-Within the AutoML Folder, open the file **config/config.json**. 
+Within the AutoML Folder, open the file **config/config.json**.
 Example location within AutoCVE: https://github.com/hochschule-darmstadt/MetaAutoML/blob/main/adapters/AutoCVE/config/config.json
 
 Switching to the Debug menu in VS Code, the adapter can be debugged:

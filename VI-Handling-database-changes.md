@@ -14,7 +14,7 @@ Visual Studio offers a built-in tool to access the local database. You can open 
 
 Click on the connect to new database Icon **1**. This will open a new connect panel which will request you to select your database. Open up the **local** section. This will show all locally available SQL server instances. In case you let Visual Studio do everything out of the box, you will only have the **MSSQLLocalDB** **2** instance. If you had to manually install a new MS Sql server instance you should use the labeled as **xxx\SQLEXPRESS** **2**.
 
-After selecting the correct database you can leave the rest as is and press connect **3**. If the SQL Server section doesn't display the **BlazorBoilerplate** database, you might need to refresh the SQL Server section **4**. 
+After selecting the correct database you can leave the rest as is and press connect **3**. If the SQL Server section doesn't display the **BlazorBoilerplate** database, you might need to refresh the SQL Server section **4**.
 To delete the database simply right-click and press delete.
 
 When you restart the frontend, it will automatically set up a new database.
@@ -25,9 +25,9 @@ It is recommended to also completely wipe MongoDB (used by the backend). We use 
 
 When running OMA-ML using docker compose you need to delete the database volumes to reset it back.
 
-Using docker desktop you can simply go into the volumes section and delete: metaautoml_mongodata and metaautoml_dbdata.
+Using docker desktop you can simply go into the volumes section and delete: metaautoml\_mongodata and metaautoml\_dbdata.
 When you start docker-compose again, it will automatically recreate the required databases.
 
 ![image](https://user-images.githubusercontent.com/79153884/175520445-1db75ef8-6e24-490c-bf77-3cad4d805094.png)
 
-It is not required but you can also delete every other volume beginning with metaautoml_* since after a database wipe, dead files may live in other volumes.
+It is not required but you can also delete every other volume beginning with metaautoml\_\* since after a database wipe, dead files may live in other volumes.
